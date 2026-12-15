@@ -26,6 +26,7 @@
   <!--    Stylesheets-->
   <!-- ===============================================-->
   <link href="assets/css/theme.css" rel="stylesheet" />
+  <link href="assets/css/custom.css" rel="stylesheet" />
 
   <!-- ===============================================-->
   <!--    Google Fonts-->
@@ -104,25 +105,25 @@
         <div class="collapse navbar-collapse border-top border-lg-0 mt-4 mt-lg-0" id="navbarSupportedContent">
           <ul class="navbar-nav ms-auto pt-2 pt-lg-0 font-base">
             <li class="nav-item px-2">
-              <a class="nav-link" aria-current="page" href="about-us.html">About</a>
+              <a class="nav-link" href="about-us.html">About</a>
             </li>
             <li class="nav-item px-2">
-              <a class="nav-link" aria-current="page" href="therapeutic-areas.html">Therapeutic Areas</a>
+              <a class="nav-link" href="therapeutic-areas.html">Therapeutic Areas</a>
             </li>
             <li class="nav-item px-2">
-              <a class="nav-link" aria-current="page" href="#">Our Research & Innovation</a>
+              <a class="nav-link" href="about-us.html#commitment">Our Research & Innovation</a>
             </li>
             <li class="nav-item px-2">
-              <a class="nav-link" aria-current="page" href="products.html">Products</a>
+              <a class="nav-link" href="products.html">Products</a>
             </li>
             <li class="nav-item px-2">
-              <a class="nav-link" aria-current="page" href="quality-presence.html">Quality Presence</a>
+              <a class="nav-link" href="quality-presence.html">Quality Presence</a>
             </li>
             <li class="nav-item px-2">
-              <a class="nav-link" aria-current="page" href="news.html">Blog</a>
+              <a class="nav-link" href="news.html">Blog</a>
             </li>
             <li class="nav-item px-2">
-              <a class="nav-link" aria-current="page" href="contact.html">Contact</a>
+              <a class="nav-link" href="contact.html">Contact</a>
             </li>
           </ul>
         </div>
@@ -257,7 +258,7 @@
               <div class="search-bar-input">
                 <i class="fas fa-search search-icon-hint"></i>
                 <input type="search" class="search-input" id="hero-search-input"
-                  placeholder="Search medicines, products, categories..." aria-label="Search products"
+                  placeholder="Search medicines &amp; products..." aria-label="Search products"
                   autocomplete="off" />
               </div>
               <button class="search-btn" id="hero-search-btn" type="submit">
@@ -494,7 +495,7 @@
               </p>
 
               <!-- Read More Button -->
-              <a href="about.html" class="read-more-btn mt-3"> Read More </a>
+              <a href="about-us.html" class="read-more-btn mt-3"> Read More </a>
             </div>
           </div>
 
@@ -665,7 +666,6 @@
   <script src="vendors/@popperjs/popper.min.js"></script>
   <script src="vendors/bootstrap/bootstrap.min.js"></script>
   <script src="vendors/is/is.min.js"></script>
-  <script src="https://polyfill.io/v3/polyfill.min.js?features=window.scroll"></script>
   <script src="vendors/fontawesome/all.min.js"></script>
   <script src="assets/js/theme.js"></script>
   <script src="assets/js/cristal.js"></script>
@@ -673,9 +673,18 @@
   <script>
     (function () { if (!window.chatbase || window.chatbase("getState") !== "initialized") { window.chatbase = (...arguments) => { if (!window.chatbase.q) { window.chatbase.q = [] } window.chatbase.q.push(arguments) }; window.chatbase = new Proxy(window.chatbase, { get(target, prop) { if (prop === "q") { return target.q } return (...args) => target(prop, ...args) } }) } const onLoad = function () { const script = document.createElement("script"); script.src = "https://www.chatbase.co/embed.min.js"; script.id = "31wIYn4eKJNcI6itQHwVP"; script.domain = "www.chatbase.co"; document.body.appendChild(script) }; if (document.readyState === "complete") { onLoad() } else { window.addEventListener("load", onLoad) } })();
   </script>
+    <!-- Scroll to top button -->
+    <a
+      href="#"
+      id="scrollToTopBtn"
+      class="scroll-to-top"
+      aria-label="Scroll to top"
+    >
+      <i class="fas fa-chevron-up"></i>
+    </a>
     <!-- Floating WhatsApp & Product List Buttons -->
     <div class="floating-side-btns">
-      <a href="https://wa.me/919878125319" target="_blank" class="floating-whatsapp" aria-label="WhatsApp Support">
+      <a href="https://wa.me/919878125319" target="_blank" rel="noopener noreferrer" class="floating-whatsapp" aria-label="WhatsApp Support">
         <span class="whatsapp-icon">
           <i class="fab fa-whatsapp"></i>
         </span>

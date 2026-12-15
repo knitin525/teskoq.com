@@ -5,65 +5,159 @@
 // ---- 1. Particle canvas animation ----
 (function () {
   var canvas = document.querySelector("#hero-canvas");
+  var wrap = document.querySelector("#hero-canvas-wrap");
   if (!canvas) return;
   var ctx = canvas.getContext("2d");
-
-  // Use window dimensions — reliable, always works
-  canvas.width = window.innerWidth;
-  canvas.height = window.innerHeight;
-
-  window.addEventListener("resize", function () {
-    canvas.width = window.innerWidth;
-    canvas.height = window.innerHeight;
-    seedParticles();
-  });
+  if (!ctx) return;
 
   var particles = [];
-  var TOTAL = 150;           // dense particle field
-  var LINK_DIST = 150;       // px — max distance to draw a connecting line
-  var LINK_DIST_SQ = LINK_DIST * LINK_DIST;
+  var cssWidth = 0;
+  var cssHeight = 0;
+  var dpr = 1;
+  var cfg = {};
+  var linkDistSq = 150 * 150;
+  var lastTime = 0;
+  var rafId = null;
+  var reduceMotionQuery = window.matchMedia
+    ? window.matchMedia("(prefers-reduced-motion: reduce)")
+    : null;
 
-  function Particle() {
-    this.x = Math.random() * canvas.width;
-    this.y = Math.random() * canvas.height;
-    this.vx = (Math.random() - 0.5) * 2;    // good speed
-    this.vy = (Math.random() - 0.5) * 2;
-    this.r = Math.random() * 2 + 1.5;        // dot radius 1.5–3.5
+  function getConfig(w, h) {
+    var area = Math.max(w * h, 1);
+    if (w < 576) {
+      return {
+        count: Math.max(26, Math.min(42, Math.round(area / 4800))),
+        linkDist: 95,
+        speed: 0.44,
+        minRadius: 1.1,
+        maxRadius: 2.2,
+        dotAlpha: 0.65,
+        lineAlpha: 0.22,
+        glow: 6
+      };
+    }
+    if (w < 992) {
+      return {
+        count: Math.max(45, Math.min(78, Math.round(area / 5800))),
+        linkDist: 120,
+        speed: 0.68,
+        minRadius: 1.3,
+        maxRadius: 2.7,
+        dotAlpha: 0.75,
+        lineAlpha: 0.28,
+        glow: 8
+      };
+    }
+    return {
+      count: Math.max(95, Math.min(145, Math.round(area / 6800))),
+      linkDist: 145,
+      speed: 1.15,
+      minRadius: 1.5,
+      maxRadius: 3.2,
+      dotAlpha: 0.85,
+      lineAlpha: 0.38,
+      glow: 11
+    };
+  }
+
+  function createParticle() {
+    var angle = Math.random() * Math.PI * 2;
+    var magnitude = (0.35 + Math.random() * 0.65) * (cfg.speed * 0.5);
+    return {
+      x: Math.random() * cssWidth,
+      y: Math.random() * cssHeight,
+      vx: Math.cos(angle) * magnitude,
+      vy: Math.sin(angle) * magnitude,
+      r: Math.random() * (cfg.maxRadius - cfg.minRadius) + cfg.minRadius
+    };
   }
 
   function seedParticles() {
     particles = [];
-    for (var i = 0; i < TOTAL; i++) particles.push(new Particle());
+    for (var i = 0; i < cfg.count; i++) {
+      particles.push(createParticle());
+    }
   }
 
-  function draw() {
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
+  function syncCanvasSize(forceReseed) {
+    var nextW = (wrap && wrap.clientWidth) || document.documentElement.clientWidth;
+    var nextH = (wrap && wrap.clientHeight) || window.innerHeight;
+    if (!nextW || !nextH) return;
+
+    var prevW = cssWidth;
+    var prevCount = cfg.count || 0;
+
+    cssWidth = nextW;
+    cssHeight = nextH;
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+    canvas.width = Math.round(cssWidth * dpr);
+    canvas.height = Math.round(cssHeight * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    cfg = getConfig(cssWidth, cssHeight);
+    linkDistSq = cfg.linkDist * cfg.linkDist;
+
+    // Avoid teleporting particles when mobile browser toolbars show/hide on scroll
+    if (
+      forceReseed ||
+      particles.length === 0 ||
+      Math.abs(cssWidth - prevW) > 48 ||
+      Math.abs(cfg.count - prevCount) > 12
+    ) {
+      seedParticles();
+    } else {
+      for (var i = 0; i < particles.length; i++) {
+        if (particles[i].x > cssWidth) particles[i].x = Math.random() * cssWidth;
+        if (particles[i].y > cssHeight) particles[i].y = Math.random() * cssHeight;
+      }
+    }
+  }
+
+  function renderFrame(dt, animate) {
+    ctx.clearRect(0, 0, cssWidth, cssHeight);
 
     // ── background gradient ──
-    var g = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+    var g = ctx.createLinearGradient(0, 0, cssWidth, cssHeight);
     g.addColorStop(0, "#001a3a");
     g.addColorStop(0.5, "#002055");
     g.addColorStop(1, "#0a2a60");
     ctx.fillStyle = g;
-    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.fillRect(0, 0, cssWidth, cssHeight);
 
     // ── update + draw particles ──
+    ctx.fillStyle = "rgba(255,255,255," + cfg.dotAlpha + ")";
+    ctx.shadowBlur = cfg.glow;
+    ctx.shadowColor = "#4dc9f6";
+
     for (var i = 0; i < particles.length; i++) {
       var p = particles[i];
-      p.x += p.vx;
-      p.y += p.vy;
-      if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
-      if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
+      if (animate) {
+        p.x += p.vx * dt;
+        p.y += p.vy * dt;
+        if (p.x < 0) {
+          p.x = 0;
+          p.vx *= -1;
+        } else if (p.x > cssWidth) {
+          p.x = cssWidth;
+          p.vx *= -1;
+        }
+        if (p.y < 0) {
+          p.y = 0;
+          p.vy *= -1;
+        } else if (p.y > cssHeight) {
+          p.y = cssHeight;
+          p.vy *= -1;
+        }
+      }
 
       ctx.beginPath();
       ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-      ctx.fillStyle = "rgba(255,255,255,0.85)";
-      ctx.shadowBlur = 12;
-      ctx.shadowColor = "#4dc9f6";
       ctx.fill();
     }
 
     ctx.shadowBlur = 0;
+    ctx.lineWidth = 0.75;
 
     // ── connecting lines with distance-based fade ──
     for (var a = 0; a < particles.length; a++) {
@@ -71,23 +165,76 @@
         var dx = particles[a].x - particles[b].x;
         var dy = particles[a].y - particles[b].y;
         var d2 = dx * dx + dy * dy;
-        if (d2 < LINK_DIST_SQ) {
-          var alpha = (1 - d2 / LINK_DIST_SQ) * 0.4;
+        if (d2 < linkDistSq) {
+          var alpha = (1 - d2 / linkDistSq) * cfg.lineAlpha;
           ctx.beginPath();
           ctx.moveTo(particles[a].x, particles[a].y);
           ctx.lineTo(particles[b].x, particles[b].y);
           ctx.strokeStyle = "rgba(255,255,255," + alpha.toFixed(3) + ")";
-          ctx.lineWidth = 0.7;
           ctx.stroke();
         }
       }
     }
-
-    requestAnimationFrame(draw);
   }
 
-  seedParticles();
-  draw();
+  function loop(now) {
+    var reduced = reduceMotionQuery && reduceMotionQuery.matches;
+    if (reduced) {
+      renderFrame(0, false);
+      rafId = null;
+      return;
+    }
+
+    var dt = lastTime ? Math.min((now - lastTime) / 16.667, 2.5) : 1;
+    lastTime = now;
+
+    if (!document.hidden) {
+      renderFrame(dt, true);
+    }
+    rafId = requestAnimationFrame(loop);
+  }
+
+  function start() {
+    if (rafId) cancelAnimationFrame(rafId);
+    lastTime = 0;
+    if (reduceMotionQuery && reduceMotionQuery.matches) {
+      renderFrame(0, false);
+      rafId = null;
+    } else {
+      rafId = requestAnimationFrame(loop);
+    }
+  }
+
+  syncCanvasSize(true);
+  start();
+
+  var resizeTimer;
+  window.addEventListener("resize", function () {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(function () {
+      syncCanvasSize(false);
+      if (reduceMotionQuery && reduceMotionQuery.matches) {
+        renderFrame(0, false);
+      }
+    }, 120);
+  });
+
+  if (typeof ResizeObserver !== "undefined" && wrap) {
+    var ro = new ResizeObserver(function () {
+      syncCanvasSize(false);
+    });
+    ro.observe(wrap);
+  }
+
+  document.addEventListener("visibilitychange", function () {
+    if (!document.hidden) {
+      lastTime = 0;
+    }
+  });
+
+  if (reduceMotionQuery && reduceMotionQuery.addEventListener) {
+    reduceMotionQuery.addEventListener("change", start);
+  }
 })();
 
 // ---- 2. Counter animation ----
@@ -383,11 +530,21 @@ document.addEventListener("DOMContentLoaded", function () {
     return text;
   }
 
+  // ── Escape HTML to prevent XSS ──
+  function escapeHtml(str) {
+    return str
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
   // ── Highlight matching text ──
   function highlight(text, query) {
-    if (!query) return text;
+    if (!query) return escapeHtml(text);
     var re = new RegExp("(" + query.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + ")", "gi");
-    return text.replace(re, '<span style="color:#19c2ff;font-weight:700">$1</span>');
+    return escapeHtml(text).replace(re, '<span style="color:#19c2ff;font-weight:700">$1</span>');
   }
 
   // ── Search and render ──
@@ -416,7 +573,7 @@ document.addEventListener("DOMContentLoaded", function () {
     if (results.length === 0) {
       panel.innerHTML = '<div style="padding:20px 24px;color:rgba(255,255,255,0.5);font-size:13.5px;text-align:center;">' +
         '<i class="fas fa-search" style="font-size:20px;display:block;margin-bottom:8px;opacity:0.3"></i>' +
-        'No results found for "<span style="color:#fff">' + q + '</span>"</div>';
+        'No results found for "<span style="color:#fff">' + escapeHtml(q) + '</span>"</div>';
       panel.style.display = "block";
       return;
     }
