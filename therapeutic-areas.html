@@ -694,9 +694,10 @@
     <script src="vendors/is/is.min.js"></script>
     <script src="vendors/fontawesome/all.min.js"></script>
     <script src="assets/js/theme.js"></script>
+    <script src="assets/js/products-data.js"></script>
     <script src="assets/js/cristal.js"></script>
 
-    <!-- Therapeutic Portfolio Live Filter -->
+    <!-- Therapeutic Portfolio Render, Live Counts & Filter -->
     <script>
       (function () {
         var input = document.getElementById("tpSearchInput");
@@ -704,8 +705,70 @@
         var badge = document.getElementById("tpCountBadge");
         var emptyState = document.getElementById("tpEmptyState");
         var resetBtn = document.getElementById("tpResetBtn");
-        if (!input || !grid) return;
+        if (!grid) return;
 
+        var categories = window.TESKOQ_CATEGORIES || [];
+        var products = window.TESKOQ_PRODUCTS || [];
+        var counts = {};
+        products.forEach(function (p) {
+          counts[p.categorySlug] = (counts[p.categorySlug] || 0) + 1;
+        });
+
+        function escapeHtml(str) {
+          return String(str || "")
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;");
+        }
+
+        if (categories.length) {
+          grid.innerHTML = categories
+            .map(function (cat) {
+              var count = counts[cat.slug] || 0;
+              var countLabel =
+                count > 0
+                  ? count + (count === 1 ? " Product" : " Products")
+                  : "Expanding Soon";
+              return (
+                '<a class="tp-card" href="products.html?category=' +
+                encodeURIComponent(cat.slug) +
+                '" data-category="' +
+                escapeHtml(cat.slug) +
+                '" data-keywords="' +
+                escapeHtml(cat.keywords) +
+                '">' +
+                '<div class="tp-card-media">' +
+                '<img src="' +
+                escapeHtml(cat.image) +
+                '" alt="' +
+                escapeHtml(cat.name) +
+                '" loading="lazy" />' +
+                "</div>" +
+                '<div class="tp-card-body">' +
+                '<h3 class="tp-card-title">' +
+                escapeHtml(cat.name) +
+                "</h3>" +
+                '<div class="tp-card-accent"></div>' +
+                '<p class="tp-card-desc">' +
+                escapeHtml(cat.description) +
+                "</p>" +
+                '<div class="tp-card-footer">' +
+                '<span class="tp-card-count' +
+                (count === 0 ? " is-empty" : "") +
+                '">' +
+                countLabel +
+                "</span>" +
+                '<span class="tp-card-cta">View Products <i class="fas fa-arrow-right"></i></span>' +
+                "</div>" +
+                "</div>" +
+                "</a>"
+              );
+            })
+            .join("");
+        }
+
+        if (!input) return;
         var cards = Array.prototype.slice.call(grid.querySelectorAll(".tp-card"));
         var total = cards.length;
 

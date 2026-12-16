@@ -448,42 +448,41 @@ document.addEventListener("DOMContentLoaded", function () {
   if (!input || !panel) return;
 
   // ── Searchable content index ──
-  var DATA = [
-    // Products
-    {t:"product",name:"Pantoprazole & Domperidone Capsules",desc:"GERD, acid reflux, heartburn, peptic ulcers",url:"products.html",cat:"capsules"},
-    {t:"product",name:"Amlodipine & Atenolol Tablets",desc:"Hypertension and angina pectoris management",url:"products.html",cat:"tablets"},
-    {t:"product",name:"Metformin & Glipizide Tablets",desc:"Diabetes management, blood glucose control",url:"products.html",cat:"tablets"},
-    {t:"product",name:"Ibuprofen & Paracetamol Combination",desc:"Pain relief and fever reduction",url:"products.html",cat:"tablets"},
-    {t:"product",name:"Ciprofloxacin 500mg Tablets",desc:"Broad-spectrum antibiotic, urinary tract infections",url:"products.html",cat:"tablets"},
-    {t:"product",name:"Omeprazole & Domperidone",desc:"Acid suppression, peptic ulcer prevention",url:"products.html",cat:"capsules"},
-    {t:"product",name:"Atorvastatin 20mg Tablets",desc:"Cholesterol management, cardiovascular prevention",url:"products.html",cat:"tablets"},
-    {t:"product",name:"Fexofenadine & Pseudoephedrine",desc:"Allergy relief, nasal congestion treatment",url:"products.html",cat:"tablets"},
-    {t:"product",name:"Cetirizine 10mg Tablets",desc:"Antihistamine, allergic rhinitis, urticaria",url:"products.html",cat:"tablets"},
-    {t:"product",name:"Ranitidine 150mg Tablets",desc:"H2-receptor antagonist, acid reflux, ulcer prevention",url:"products.html",cat:"tablets"},
-    {t:"product",name:"Lisinopril 10mg Tablets",desc:"ACE inhibitor, hypertension, heart failure",url:"products.html",cat:"tablets"},
-    {t:"product",name:"Sertraline 50mg Tablets",desc:"SSRI antidepressant, depression, anxiety",url:"products.html",cat:"tablets"},
-    {t:"product",name:"Levocetirizine 5mg Tablets",desc:"Next-generation antihistamine, allergic conditions",url:"products.html",cat:"tablets"},
-    {t:"product",name:"Azithromycin 500mg Tablets",desc:"Macrolide antibiotic, respiratory infections",url:"products.html",cat:"tablets"},
-    {t:"product",name:"Aspirin 75mg Tablets",desc:"Antiplatelet, cardiovascular disease prevention",url:"products.html",cat:"tablets"},
+  var staticItems = [
     // Blogs
     {t:"blog",name:"Deviation Management in Pharmacovigilance",desc:"Ensuring safety and regulatory compliance in drug monitoring",url:"Single Blog.html",cat:""},
     {t:"blog",name:"The Real Impact of Monitoring Drug Safety on Public Health",desc:"Medicines risk, clinical trials, post-market surveillance",url:"Single Blog 2.html",cat:""},
     // Pages
     {t:"page",name:"About Us",desc:"London-origin pharmaceutical company, global healthcare solutions",url:"about-us.html",cat:""},
-    {t:"page",name:"Therapeutic Areas",desc:"Cardiology, Diabetology, Neurology, Orthopedics, Gastroenterology, Dermatology",url:"therapeutic-areas.html",cat:""},
+    {t:"page",name:"Therapeutic Areas",desc:"Explore 18 therapeutic specialties across modern medicine",url:"therapeutic-areas.html",cat:""},
     {t:"page",name:"Our Research & Innovation",desc:"Pharmaceutical research, drug development, innovation",url:"user-research.html",cat:""},
     {t:"page",name:"Products Catalogue",desc:"Explore all Teskoq pharmaceutical products",url:"products.html",cat:""},
     {t:"page",name:"Quality Presence",desc:"GMP, WHO standards, quality assurance, global manufacturing",url:"quality-presence.html",cat:""},
     {t:"page",name:"Blog & News",desc:"Latest articles, insights, company news",url:"news.html",cat:""},
-    {t:"page",name:"Contact Us",desc:"Get in touch, Chandigarh India, support",url:"contact.html",cat:""},
-    // Therapeutic areas
-    {t:"therapeutic",name:"Cardiology",desc:"Heart disease, hypertension, cardiovascular care",url:"therapeutic-areas.html",cat:""},
-    {t:"therapeutic",name:"Diabetology",desc:"Diabetes management, insulin, blood sugar control",url:"therapeutic-areas.html",cat:""},
-    {t:"therapeutic",name:"Neurology",desc:"Brain, nervous system, neurological disorders",url:"therapeutic-areas.html",cat:""},
-    {t:"therapeutic",name:"Orthopedics",desc:"Bones, joints, musculoskeletal health",url:"therapeutic-areas.html",cat:""},
-    {t:"therapeutic",name:"Gastroenterology",desc:"Digestive system, stomach, liver health",url:"therapeutic-areas.html",cat:""},
-    {t:"therapeutic",name:"Dermatology",desc:"Skin care, skin disorders, dermal health",url:"therapeutic-areas.html",cat:""}
+    {t:"page",name:"Contact Us",desc:"Get in touch, Chandigarh India, support",url:"contact.html",cat:""}
   ];
+
+  var dynamicProducts = (window.TESKOQ_PRODUCTS || []).map(function (p) {
+    return {
+      t: "product",
+      name: p.name,
+      desc: [p.composition, p.strength, p.categoryShort].filter(Boolean).join(" • "),
+      url: "products.html?product=" + encodeURIComponent(p.slug),
+      cat: (p.dosage || "").toLowerCase()
+    };
+  });
+
+  var dynamicTherapeutics = (window.TESKOQ_CATEGORIES || []).map(function (c) {
+    return {
+      t: "therapeutic",
+      name: c.name,
+      desc: c.description + " (" + c.keywords + ")",
+      url: "products.html?category=" + encodeURIComponent(c.slug),
+      cat: ""
+    };
+  });
+
+  var DATA = dynamicProducts.concat(dynamicTherapeutics, staticItems);
 
   var ICONS = {
     product: "fas fa-pills",
@@ -553,22 +552,13 @@ document.addEventListener("DOMContentLoaded", function () {
     if (q.length < 2) { panel.style.display = "none"; return; }
 
     var cat = getSelectedCat();
+    var catKey = cat === "injections" ? "injection" : (cat === "syrups" ? "syrup" : cat);
     var results = DATA.filter(function (item) {
       var matchText = (item.name + " " + item.desc).toLowerCase().indexOf(q) !== -1;
-      var matchCat = !cat || item.cat === cat || item.t !== "product";
-      if (cat && item.t !== "product") {
-        // When category filter is set, only show products of that category
-        return false;
-      }
-      return matchText && matchCat;
+      if (!cat) return matchText;
+      if (item.t !== "product") return false;
+      return matchText && item.cat.indexOf(catKey) !== -1;
     });
-
-    // If "All Categories", show everything matching
-    if (!cat) {
-      results = DATA.filter(function (item) {
-        return (item.name + " " + item.desc).toLowerCase().indexOf(q) !== -1;
-      });
-    }
 
     if (results.length === 0) {
       panel.innerHTML = '<div style="padding:20px 24px;color:rgba(255,255,255,0.5);font-size:13.5px;text-align:center;">' +
@@ -599,7 +589,7 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 
     if (results.length > 8) {
-      html += '<div style="padding:10px 20px;text-align:center;font-size:12px;color:rgba(255,255,255,0.4)">Showing 8 of ' + results.length + ' results</div>';
+      html += '<a href="products.html?q=' + encodeURIComponent(q) + '" style="display:block;padding:10px 20px;text-align:center;font-size:12px;color:#19c2ff;text-decoration:none;font-weight:600">View all ' + results.length + ' matching results &rarr;</a>';
     }
 
     panel.innerHTML = html;

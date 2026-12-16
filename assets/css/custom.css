@@ -931,6 +931,200 @@ canvas#hero-canvas {
   }
 }
 
+/* Therapeutic Areas Clickable Cards */
+a.tp-card {
+  text-decoration: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.tp-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(15, 47, 95, 0.08);
+}
+
+.tp-card-count {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: #154064;
+  background: rgba(121, 185, 60, 0.16);
+  padding: 2px 9px;
+  border-radius: 999px;
+}
+
+.tp-card-count.is-empty {
+  background: #e2e8f0;
+  color: #64748b;
+}
+
+.tp-card-cta {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: #79b93c;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+
+a.tp-card:hover .tp-card-cta {
+  color: #154064;
+  transform: translateX(3px);
+}
+
+/* Products Page: Therapeutic Category Pills & Enhanced Cards */
+.tp-filter-pills-wrap {
+  margin-top: 1.25rem;
+}
+
+.tp-filter-pills-label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: #154064;
+  margin-bottom: 0.6rem;
+  display: block;
+}
+
+.tp-filter-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tp-cat-pill {
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #1e293b;
+  border-radius: 999px;
+  padding: 6px 13px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.tp-cat-pill:hover {
+  border-color: #79b93c;
+  color: #154064;
+  background: #f6fbef;
+}
+
+.tp-cat-pill.active {
+  background: #154064;
+  border-color: #154064;
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(21, 64, 100, 0.2);
+}
+
+.tp-cat-pill .pill-count {
+  font-size: 0.72rem;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: rgba(15, 47, 95, 0.08);
+  color: #475569;
+  font-weight: 700;
+}
+
+.tp-cat-pill.active .pill-count {
+  background: #79b93c;
+  color: #ffffff;
+}
+
+.active-category-banner {
+  background: linear-gradient(135deg, #eef5fb 0%, #f5faef 100%);
+  border: 1px solid #d7e6d2;
+  border-left: 4px solid #79b93c;
+  border-radius: 10px;
+  padding: 14px 18px;
+  margin-bottom: 1.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.product-card .product-title {
+  min-height: auto;
+  margin-bottom: 0.35rem;
+}
+
+.product-card .product-composition {
+  font-size: 0.81rem;
+  font-weight: 600;
+  color: #2f5b88;
+  line-height: 1.4;
+  margin-bottom: 0.5rem;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.product-card .product-meta-line {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 0.65rem;
+}
+
+.product-card .product-meta-chip {
+  font-size: 0.73rem;
+  font-weight: 600;
+  color: #334155;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 5px;
+  padding: 2px 8px;
+}
+
+.product-card .product-description {
+  min-height: 44px;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.modal-specs-box {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 12px 14px;
+  margin-bottom: 1rem;
+  display: grid;
+  gap: 8px;
+}
+
+.modal-spec-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: 0.87rem;
+  line-height: 1.45;
+}
+
+.modal-spec-label {
+  font-weight: 700;
+  color: #154064;
+  min-width: 115px;
+}
+
+.modal-spec-value {
+  color: #334155;
+  flex: 1;
+}
+
 /* News & Single Blog */
 @media (max-width: 767.98px) {
   .news-section,

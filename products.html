@@ -232,6 +232,20 @@
 
           <div class="product-filter-card">
             <form class="row g-3 align-items-end" id="productFilterForm">
+              <!-- Search by Brand or Composition -->
+              <div class="col-lg-3 col-sm-6">
+                <label class="form-label" for="inputSearch">
+                  Search Product / Composition
+                </label>
+                <input
+                  type="search"
+                  class="form-control"
+                  id="inputSearch"
+                  placeholder="e.g. Pankoq, Cefixime, D3..."
+                  autocomplete="off"
+                />
+              </div>
+
               <!-- Therapeutic Areas -->
               <div class="col-lg-3 col-sm-6">
                 <label class="form-label" for="inputCategories">
@@ -239,42 +253,16 @@
                 </label>
                 <select class="form-select" id="inputCategories">
                   <option selected="selected" value="">All Therapeutic Areas</option>
-                  <option value="Cardiology">Cardiology</option>
-                  <option value="Diabetology">Diabetology</option>
-                  <option value="Neurology">Neurology</option>
-                  <option value="Orthopedics">Orthopedics</option>
-                  <option value="Gastroenterology">Gastroenterology</option>
-                  <option value="Dermatology">Dermatology</option>
-                  <option value="Infectious Disease">Infectious Disease</option>
                 </select>
               </div>
 
               <!-- Dosage Form -->
-              <div class="col-lg-3 col-sm-6">
+              <div class="col-lg-2 col-sm-6">
                 <label class="form-label" for="inputLevel">
                   Dosage Form
                 </label>
                 <select class="form-select" id="inputLevel">
                   <option selected="selected" value="">All Dosage Forms</option>
-                  <option value="Tablets">Tablets</option>
-                  <option value="Capsules">Capsules</option>
-                  <option value="Syrups">Syrups</option>
-                  <option value="Injectables">Injectables</option>
-                  <option value="Softgel Capsules">Softgel Capsules</option>
-                </select>
-              </div>
-
-              <!-- Market / Region -->
-              <div class="col-lg-2 col-sm-6">
-                <label class="form-label" for="inputLanguage">
-                  Market / Region
-                </label>
-                <select class="form-select" id="inputLanguage">
-                  <option selected="selected" value="">Global Market</option>
-                  <option value="India">India</option>
-                  <option value="Asia">Asia</option>
-                  <option value="Europe">Europe</option>
-                  <option value="Middle East">Middle East</option>
                 </select>
               </div>
 
@@ -284,11 +272,7 @@
                   Product Type
                 </label>
                 <select class="form-select" id="inputInstructor">
-                  <option selected="selected" value="">All Products</option>
-                  <option value="Prescription Medicines">Prescription Medicines</option>
-                  <option value="OTC Products">OTC Products</option>
-                  <option value="Nutraceuticals">Nutraceuticals</option>
-                  <option value="Herbal Supplements">Herbal Supplements</option>
+                  <option selected="selected" value="">All Product Types</option>
                 </select>
               </div>
 
@@ -299,6 +283,14 @@
                 </button>
               </div>
             </form>
+
+            <!-- Clickable Therapeutic Category Filter Pills -->
+            <div class="tp-filter-pills-wrap">
+              <span class="tp-filter-pills-label">
+                <i class="fas fa-filter me-1"></i> Filter by Therapeutic Category
+              </span>
+              <div class="tp-filter-pills" id="therapeuticCategoryPills"></div>
+            </div>
           </div>
         </div>
       </section>
@@ -310,13 +302,16 @@
       <!-- ============================================-->
       <section class="py-5 product-section">
         <div class="container">
+          <!-- Active Category Context Banner -->
+          <div id="activeCategoryBanner"></div>
+
           <!-- Results Count / Info Bar -->
-          <div class="d-flex justify-content-between align-items-center mb-4 pb-2 border-bottom">
+          <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4 pb-2 border-bottom">
             <p class="text-secondary mb-0 fs--1 fw-medium" id="productCountText">
-              Showing 1-6 of 15 products
+              Loading products...
             </p>
             <div id="filterResetContainer" style="display: none;">
-              <button class="btn btn-sm btn-outline-secondary d-flex align-items-center gap-1" onclick="resetFilters()">
+              <button class="btn btn-sm btn-outline-secondary d-flex align-items-center gap-1" type="button" onclick="resetFilters()">
                 <i class="fas fa-times"></i>
                 <span>Clear Filters</span>
               </button>
@@ -429,6 +424,7 @@
     <script src="vendors/is/is.min.js"></script>
     <script src="vendors/fontawesome/all.min.js"></script>
     <script src="assets/js/theme.js"></script>
+    <script src="assets/js/products-data.js"></script>
     <script src="assets/js/cristal.js"></script>
 
     <!-- Product Details Modal -->
@@ -478,13 +474,18 @@
                 <div class="d-flex flex-wrap gap-2 mb-2">
                   <span
                     class="badge"
-                    style="background-color: #79b93c; color: white; font-weight: 500; font-size: 0.8rem; padding: 0.4rem 0.75rem;"
+                    style="background-color: #79b93c; color: white; font-weight: 600; font-size: 0.78rem; padding: 0.4rem 0.75rem;"
                     id="modalProductCategory"
                   ></span>
                   <span
                     class="badge"
-                    style="background-color: #e2e8f0; color: #154064; font-weight: 500; font-size: 0.8rem; padding: 0.4rem 0.75rem;"
+                    style="background-color: #e2e8f0; color: #154064; font-weight: 600; font-size: 0.78rem; padding: 0.4rem 0.75rem;"
                     id="modalProductDosage"
+                  ></span>
+                  <span
+                    class="badge"
+                    style="background-color: #eef5fb; color: #2f5b88; font-weight: 600; font-size: 0.78rem; padding: 0.4rem 0.75rem;"
+                    id="modalProductType"
                   ></span>
                 </div>
                 <h4
@@ -492,16 +493,18 @@
                   style="color: #154064;"
                   id="modalProductName"
                 ></h4>
+                <div class="modal-specs-box" id="modalSpecsBox"></div>
                 <p
                   class="text-secondary mb-4"
                   id="modalProductDesc"
-                  style="line-height: 1.65; font-size: 0.95rem;"
+                  style="line-height: 1.65; font-size: 0.94rem;"
                 ></p>
                 <div class="d-flex flex-wrap gap-2">
                   <a
                     id="modalProductWhatsApp"
                     href="#"
                     target="_blank"
+                    rel="noopener noreferrer"
                     class="btn text-white fw-medium d-inline-flex align-items-center gap-2"
                     style="background-color: #25d366; border-radius: 6px; padding: 10px 22px;"
                   >
@@ -524,182 +527,140 @@
       </div>
     </div>
 
-    <!-- Product Logic & Pagination Script -->
+    <!-- Product Logic, Therapeutic Filters & Pagination Script -->
     <script>
-      // Product data array
-      const products = [
-        {
-          id: 1,
-          name: "Pantoprazole & Domperidone Capsules",
-          category: "Gastroenterology",
-          dosage: "Capsules",
-          market: "Global Market",
-          type: "Prescription Medicines",
-          description:
-            "Used to treat gastroesophageal reflux disease (GERD), acid reflux, heartburn, and peptic ulcers.",
-          image: "assets/img/gallery/Pankoq-10 20x10 Tablets.png",
-        },
-        {
-          id: 2,
-          name: "Amlodipine & Atenolol Tablets",
-          category: "Cardiology",
-          dosage: "Tablets",
-          market: "Global Market",
-          type: "Prescription Medicines",
-          description:
-            "Effective combination therapy for hypertension and angina pectoris management.",
-          image: "assets/img/gallery/Pankoq-10 20x10 Tablets.png",
-        },
-        {
-          id: 3,
-          name: "Metformin & Glipizide Tablets",
-          category: "Diabetology",
-          dosage: "Tablets",
-          market: "Global Market",
-          type: "Prescription Medicines",
-          description:
-            "Comprehensive diabetes management through dual action blood glucose control.",
-          image: "assets/img/gallery/Pankoq-10 20x10 Tablets.png",
-        },
-        {
-          id: 4,
-          name: "Ibuprofen & Paracetamol combination",
-          category: "Orthopedics",
-          dosage: "Tablets",
-          market: "Global Market",
-          type: "Prescription Medicines",
-          description:
-            "Enhanced pain relief and fever reduction for various acute inflammatory and pain conditions.",
-          image: "assets/img/gallery/Pankoq-10 20x10 Tablets.png",
-        },
-        {
-          id: 5,
-          name: "Ciprofloxacin 500mg Tablets",
-          category: "Infectious Disease",
-          dosage: "Tablets",
-          market: "Global Market",
-          type: "Prescription Medicines",
-          description:
-            "Broad-spectrum fluoroquinolone antibiotic for severe bacterial and urinary tract infections.",
-          image: "assets/img/gallery/Pankoq-10 20x10 Tablets.png",
-        },
-        {
-          id: 6,
-          name: "Omeprazole & Domperidone",
-          category: "Gastroenterology",
-          dosage: "Capsules",
-          market: "Global Market",
-          type: "Prescription Medicines",
-          description:
-            "Superior proton pump inhibitor therapy for peptic ulcer disease prevention and acid suppression.",
-          image: "assets/img/gallery/Pankoq-10 20x10 Tablets.png",
-        },
-        {
-          id: 7,
-          name: "Atorvastatin 20mg Tablets",
-          category: "Cardiology",
-          dosage: "Tablets",
-          market: "Global Market",
-          type: "Prescription Medicines",
-          description:
-            "Lipid-lowering statin therapy for cholesterol management and cardiovascular risk reduction.",
-          image: "assets/img/gallery/Pankoq-10 20x10 Tablets.png",
-        },
-        {
-          id: 8,
-          name: "Fexofenadine & Pseudoephedrine",
-          category: "Dermatology",
-          dosage: "Tablets",
-          market: "Global Market",
-          type: "Prescription Medicines",
-          description:
-            "Non-drowsy dual action antihistamine for allergic rhinitis, urticaria and nasal congestion.",
-          image: "assets/img/gallery/Pankoq-10 20x10 Tablets.png",
-        },
-        {
-          id: 9,
-          name: "Cetirizine 10mg Tablets",
-          category: "Dermatology",
-          dosage: "Tablets",
-          market: "Global Market",
-          type: "OTC Products",
-          description:
-            "Long-acting second-generation antihistamine for seasonal allergy symptoms and itching relief.",
-          image: "assets/img/gallery/Pankoq-10 20x10 Tablets.png",
-        },
-        {
-          id: 10,
-          name: "Ranitidine 150mg Tablets",
-          category: "Gastroenterology",
-          dosage: "Tablets",
-          market: "Global Market",
-          type: "OTC Products",
-          description:
-            "H2-receptor antagonist reducing stomach acid for indigestion and peptic ulcer relief.",
-          image: "assets/img/gallery/Pankoq-10 20x10 Tablets.png",
-        },
-        {
-          id: 11,
-          name: "Lisinopril 10mg Tablets",
-          category: "Cardiology",
-          dosage: "Tablets",
-          market: "Global Market",
-          type: "Prescription Medicines",
-          description:
-            "Angiotensin-converting enzyme (ACE) inhibitor for hypertension and congestive heart failure.",
-          image: "assets/img/gallery/Pankoq-10 20x10 Tablets.png",
-        },
-        {
-          id: 12,
-          name: "Sertraline 50mg Tablets",
-          category: "Neurology",
-          dosage: "Tablets",
-          market: "Global Market",
-          type: "Prescription Medicines",
-          description:
-            "Selective serotonin reuptake inhibitor (SSRI) for clinical depression and anxiety disorders.",
-          image: "assets/img/gallery/Pankoq-10 20x10 Tablets.png",
-        },
-        {
-          id: 13,
-          name: "Levocetirizine 5mg Tablets",
-          category: "Dermatology",
-          dosage: "Tablets",
-          market: "Global Market",
-          type: "OTC Products",
-          description:
-            "Next-generation purified enantiomer antihistamine providing rapid allergy and rash relief.",
-          image: "assets/img/gallery/Pankoq-10 20x10 Tablets.png",
-        },
-        {
-          id: 14,
-          name: "Azithromycin 500mg Tablets",
-          category: "Infectious Disease",
-          dosage: "Tablets",
-          market: "Global Market",
-          type: "Prescription Medicines",
-          description:
-            "Macrolide antibiotic active against widespread respiratory, skin, and soft tissue infections.",
-          image: "assets/img/gallery/Pankoq-10 20x10 Tablets.png",
-        },
-        {
-          id: 15,
-          name: "Aspirin 75mg Tablets",
-          category: "Cardiology",
-          dosage: "Tablets",
-          market: "Global Market",
-          type: "OTC Products",
-          description:
-            "Low-dose antiplatelet cardiovascular therapy to help prevent blood clots, stroke, and heart attacks.",
-          image: "assets/img/gallery/Pankoq-10 20x10 Tablets.png",
-        },
-      ];
+      const categories = window.TESKOQ_CATEGORIES || [];
+      const categoryMap = window.TESKOQ_CATEGORY_MAP || {};
+      const products = window.TESKOQ_PRODUCTS || [];
 
-      const PRODUCTS_PER_PAGE = 6;
+      const PRODUCTS_PER_PAGE = 12;
       let currentPage = 1;
       let filteredProducts = [...products];
 
-      // Display products for current page
+      function escapeHtml(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      // Build category counts once
+      const categoryCounts = {};
+      products.forEach((p) => {
+        categoryCounts[p.categorySlug] = (categoryCounts[p.categorySlug] || 0) + 1;
+      });
+
+      function populateFilterOptions() {
+        const catSelect = document.getElementById("inputCategories");
+        const dosageSelect = document.getElementById("inputLevel");
+        const typeSelect = document.getElementById("inputInstructor");
+        const pillsWrap = document.getElementById("therapeuticCategoryPills");
+
+        if (catSelect) {
+          catSelect.innerHTML = `<option value="">All Therapeutic Areas (${products.length})</option>`;
+          categories.forEach((cat) => {
+            const count = categoryCounts[cat.slug] || 0;
+            const opt = document.createElement("option");
+            opt.value = cat.slug;
+            opt.textContent = `${cat.name} (${count})`;
+            catSelect.appendChild(opt);
+          });
+        }
+
+        if (dosageSelect) {
+          const dosages = Array.from(new Set(products.map((p) => p.dosage))).sort();
+          dosageSelect.innerHTML = `<option value="">All Dosage Forms</option>`;
+          dosages.forEach((d) => {
+            const opt = document.createElement("option");
+            opt.value = d;
+            opt.textContent = d;
+            dosageSelect.appendChild(opt);
+          });
+        }
+
+        if (typeSelect) {
+          const types = Array.from(new Set(products.map((p) => p.type))).sort();
+          typeSelect.innerHTML = `<option value="">All Product Types</option>`;
+          types.forEach((t) => {
+            const opt = document.createElement("option");
+            opt.value = t;
+            opt.textContent = t;
+            typeSelect.appendChild(opt);
+          });
+        }
+
+        if (pillsWrap) {
+          let pillsHTML = `
+            <button type="button" class="tp-cat-pill active" data-cat="">
+              <span>All Products</span>
+              <span class="pill-count">${products.length}</span>
+            </button>
+          `;
+          categories.forEach((cat) => {
+            const count = categoryCounts[cat.slug] || 0;
+            pillsHTML += `
+              <button type="button" class="tp-cat-pill" data-cat="${escapeHtml(cat.slug)}">
+                <span>${escapeHtml(cat.shortName)}</span>
+                <span class="pill-count">${count}</span>
+              </button>
+            `;
+          });
+          pillsWrap.innerHTML = pillsHTML;
+
+          pillsWrap.addEventListener("click", function (e) {
+            const btn = e.target.closest(".tp-cat-pill");
+            if (!btn) return;
+            const slug = btn.getAttribute("data-cat") || "";
+            if (catSelect) catSelect.value = slug;
+            applyFilter(true);
+          });
+        }
+      }
+
+      function syncCategoryPills(selectedSlug) {
+        const pills = document.querySelectorAll("#therapeuticCategoryPills .tp-cat-pill");
+        pills.forEach((pill) => {
+          const slug = pill.getAttribute("data-cat") || "";
+          pill.classList.toggle("active", slug === selectedSlug);
+        });
+      }
+
+      function renderActiveCategoryBanner(selectedSlug) {
+        const bannerEl = document.getElementById("activeCategoryBanner");
+        if (!bannerEl) return;
+
+        if (!selectedSlug || !categoryMap[selectedSlug]) {
+          bannerEl.innerHTML = "";
+          return;
+        }
+
+        const cat = categoryMap[selectedSlug];
+        const totalInCat = categoryCounts[selectedSlug] || 0;
+        bannerEl.innerHTML = `
+          <div class="active-category-banner">
+            <div>
+              <div class="text-uppercase fw-bold" style="font-size: 0.72rem; letter-spacing: 0.8px; color: #79b93c;">
+                Therapeutic Area Filter Active
+              </div>
+              <h4 class="fw-bold mb-1" style="color: #154064;">
+                ${escapeHtml(cat.name)}
+                <span class="badge ms-2 align-middle" style="background-color: #154064; font-size: 0.76rem;">
+                  ${totalInCat} ${totalInCat === 1 ? "Product" : "Products"}
+                </span>
+              </h4>
+              <p class="mb-0 text-secondary" style="font-size: 0.88rem;">
+                ${escapeHtml(cat.description)}
+              </p>
+            </div>
+            <button type="button" class="btn btn-sm btn-outline-primary fw-semibold" onclick="resetFilters()">
+              <i class="fas fa-th-large me-1"></i> View All ${products.length} Products
+            </button>
+          </div>
+        `;
+      }
+
       function displayProducts(page) {
         const grid = document.getElementById("productGrid");
         const countText = document.getElementById("productCountText");
@@ -710,13 +671,38 @@
         grid.innerHTML = "";
 
         if (filteredProducts.length === 0) {
-          countText.textContent = "No products found matching your criteria";
+          const catSlug = document.getElementById("inputCategories").value;
+          const activeCat = catSlug && categoryMap[catSlug];
+          countText.textContent = "0 products matching your current filter";
           grid.innerHTML = `
             <div class="col-12 text-center py-5">
               <i class="fas fa-prescription-bottle-alt fs-5 text-muted mb-3 d-block"></i>
-              <h4 class="fw-bold text-secondary">No Products Found</h4>
-              <p class="text-muted">Try adjusting your filters or search criteria.</p>
-              <button class="btn btn-outline-primary mt-2" onclick="resetFilters()">Reset All Filters</button>
+              <h4 class="fw-bold" style="color: #154064;">
+                ${activeCat ? `${escapeHtml(activeCat.name)} — Portfolio Expanding Soon` : "No Matching Products Found"}
+              </h4>
+              <p class="text-muted mx-auto" style="max-width: 520px;">
+                ${activeCat
+                  ? "Formulations for this therapeutic segment are currently being onboarded. Browse all available products or enquire with our team for upcoming launches."
+                  : "Try adjusting your search keywords, therapeutic area, or dosage form filter."}
+              </p>
+              <div class="d-flex flex-wrap justify-content-center gap-2 mt-3">
+                <button class="btn btn-outline-primary" type="button" onclick="resetFilters()">
+                  Show All ${products.length} Products
+                </button>
+                <a
+                  href="https://wa.me/919878125319?text=${encodeURIComponent(
+                    activeCat
+                      ? `Hello TESKOQ, I would like to enquire about upcoming products in ${activeCat.name}.`
+                      : "Hello TESKOQ, I would like to enquire about your pharmaceutical product catalogue."
+                  )}"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn text-white"
+                  style="background-color: #25d366;"
+                >
+                  <i class="fab fa-whatsapp me-1"></i> Enquire on WhatsApp
+                </a>
+              </div>
             </div>
           `;
           return;
@@ -725,21 +711,33 @@
         const displayedEnd = Math.min(endIndex, filteredProducts.length);
         countText.textContent = `Showing ${startIndex + 1}-${displayedEnd} of ${filteredProducts.length} products`;
 
+        let cardsHTML = "";
         pageProducts.forEach((product) => {
-          const productHTML = `
+          const metaParts = [];
+          if (product.strength) metaParts.push(product.strength);
+          if (product.packSize) metaParts.push(product.packSize);
+          const metaHTML = metaParts.length
+            ? `<div class="product-meta-line">${metaParts
+                .map((m) => `<span class="product-meta-chip">${escapeHtml(m)}</span>`)
+                .join("")}</div>`
+            : "";
+
+          cardsHTML += `
             <div class="col-md-6 col-lg-4">
               <div class="product-card">
                 <div class="product-card-img-wrapper">
-                  <img src="${product.image}" alt="${product.name}" />
+                  <img src="${escapeHtml(product.image)}" alt="${escapeHtml(product.name)}" loading="lazy" />
                 </div>
                 <div class="card-body">
-                  <div class="mb-2">
-                    <span class="badge" style="background-color: #e8f4dc; color: #4b801e; font-weight: 500; font-size: 0.75rem;">${product.category}</span>
-                    <span class="badge" style="background-color: #f1f5f9; color: #475569; font-weight: 500; font-size: 0.75rem;">${product.dosage}</span>
+                  <div class="d-flex flex-wrap gap-1 mb-2">
+                    <span class="badge" style="background-color: #e8f4dc; color: #4b801e; font-weight: 600; font-size: 0.72rem;">${escapeHtml(product.categoryShort)}</span>
+                    <span class="badge" style="background-color: #f1f5f9; color: #475569; font-weight: 600; font-size: 0.72rem;">${escapeHtml(product.dosage)}</span>
                   </div>
-                  <h5 class="product-title font-sans-serif">${product.name}</h5>
-                  <p class="product-description">${product.description}</p>
-                  <button class="view-details-btn" onclick="openProductModal(${product.id})">
+                  <h5 class="product-title font-sans-serif">${escapeHtml(product.name)}</h5>
+                  <div class="product-composition" title="${escapeHtml(product.composition)}">${escapeHtml(product.composition)}</div>
+                  ${metaHTML}
+                  <p class="product-description">${escapeHtml(product.description)}</p>
+                  <button class="view-details-btn" type="button" onclick="openProductModal(${product.id})">
                     <span>View Details</span>
                     <i class="fas fa-arrow-right"></i>
                   </button>
@@ -747,44 +745,51 @@
               </div>
             </div>
           `;
-          grid.innerHTML += productHTML;
         });
+        grid.innerHTML = cardsHTML;
       }
 
-      // Generate pagination buttons
       function generatePagination() {
         const pagination = document.getElementById("pagination");
         const totalPages = Math.ceil(filteredProducts.length / PRODUCTS_PER_PAGE);
         pagination.innerHTML = "";
 
-        if (totalPages <= 1) {
-          return;
-        }
+        if (totalPages <= 1) return;
 
-        // Previous button
         const prevBtn = document.createElement("li");
         prevBtn.className = `page-item ${currentPage === 1 ? "disabled" : ""}`;
         prevBtn.innerHTML = `<a class="page-link" href="#" onclick="prevPage(event)"><i class="fas fa-chevron-left me-1"></i> Prev</a>`;
         pagination.appendChild(prevBtn);
 
-        // Page number buttons
+        const pages = [];
         for (let i = 1; i <= totalPages; i++) {
-          const li = document.createElement("li");
-          li.className = `page-item ${i === currentPage ? "active" : ""}`;
-          li.innerHTML = `<a class="page-link" href="#" onclick="goToPage(${i}, event)">${i}</a>`;
-          pagination.appendChild(li);
+          if (i === 1 || i === totalPages || (i >= currentPage - 1 && i <= currentPage + 1)) {
+            pages.push(i);
+          } else if (pages[pages.length - 1] !== "...") {
+            pages.push("...");
+          }
         }
 
-        // Next button
+        pages.forEach((p) => {
+          const li = document.createElement("li");
+          if (p === "...") {
+            li.className = "page-item disabled";
+            li.innerHTML = `<span class="page-link">...</span>`;
+          } else {
+            li.className = `page-item ${p === currentPage ? "active" : ""}`;
+            li.innerHTML = `<a class="page-link" href="#" onclick="goToPage(${p}, event)">${p}</a>`;
+          }
+          pagination.appendChild(li);
+        });
+
         const nextBtn = document.createElement("li");
         nextBtn.className = `page-item ${currentPage === totalPages ? "disabled" : ""}`;
         nextBtn.innerHTML = `<a class="page-link" href="#" onclick="nextPage(event)">Next <i class="fas fa-chevron-right ms-1"></i></a>`;
         pagination.appendChild(nextBtn);
       }
 
-      // Go to specific page
       function goToPage(page, event) {
-        event.preventDefault();
+        if (event) event.preventDefault();
         const totalPages = Math.ceil(filteredProducts.length / PRODUCTS_PER_PAGE);
         if (page >= 1 && page <= totalPages) {
           currentPage = page;
@@ -794,9 +799,8 @@
         }
       }
 
-      // Previous page
       function prevPage(event) {
-        event.preventDefault();
+        if (event) event.preventDefault();
         if (currentPage > 1) {
           currentPage--;
           displayProducts(currentPage);
@@ -805,9 +809,8 @@
         }
       }
 
-      // Next page
       function nextPage(event) {
-        event.preventDefault();
+        if (event) event.preventDefault();
         const totalPages = Math.ceil(filteredProducts.length / PRODUCTS_PER_PAGE);
         if (currentPage < totalPages) {
           currentPage++;
@@ -818,45 +821,64 @@
       }
 
       function scrollToGrid() {
-        const target = document.getElementById("productGrid");
+        const target = document.getElementById("activeCategoryBanner") || document.getElementById("productGrid");
         if (target) {
           target.scrollIntoView({ behavior: "smooth", block: "start" });
         }
       }
 
-      // Filter products
-      function applyFilter() {
-        const catVal = document.getElementById("inputCategories").value.trim().toLowerCase();
-        const dosageVal = document.getElementById("inputLevel").value.trim().toLowerCase();
-        const marketVal = document.getElementById("inputLanguage").value.trim().toLowerCase();
-        const typeVal = document.getElementById("inputInstructor").value.trim().toLowerCase();
+      function syncUrlParams(catVal, dosageVal, typeVal, searchVal) {
+        if (!window.history || !window.history.replaceState) return;
+        const params = new URLSearchParams();
+        if (catVal) params.set("category", catVal);
+        if (dosageVal) params.set("dosage", dosageVal);
+        if (typeVal) params.set("type", typeVal);
+        if (searchVal) params.set("q", searchVal);
+        const queryString = params.toString();
+        const newUrl = window.location.pathname + (queryString ? `?${queryString}` : "");
+        window.history.replaceState(null, "", newUrl);
+      }
+
+      function applyFilter(updateUrl) {
+        const searchRaw = (document.getElementById("inputSearch").value || "").trim();
+        const searchVal = searchRaw.toLowerCase();
+        const catVal = (document.getElementById("inputCategories").value || "").trim();
+        const dosageVal = (document.getElementById("inputLevel").value || "").trim();
+        const typeVal = (document.getElementById("inputInstructor").value || "").trim();
 
         filteredProducts = products.filter((p) => {
           const matchCat =
             !catVal ||
-            p.category.toLowerCase().includes(catVal) ||
-            p.name.toLowerCase().includes(catVal) ||
-            p.description.toLowerCase().includes(catVal);
+            p.categorySlug === catVal ||
+            p.category.toLowerCase().includes(catVal.toLowerCase());
 
           const matchDosage =
             !dosageVal ||
-            p.dosage.toLowerCase().includes(dosageVal) ||
-            p.name.toLowerCase().includes(dosageVal);
-
-          const matchMarket =
-            !marketVal ||
-            marketVal.includes("global") ||
-            p.market.toLowerCase().includes(marketVal);
+            p.dosage.toLowerCase() === dosageVal.toLowerCase() ||
+            p.dosage.toLowerCase().includes(dosageVal.toLowerCase());
 
           const matchType =
             !typeVal ||
-            p.type.toLowerCase().includes(typeVal);
+            p.type.toLowerCase() === typeVal.toLowerCase();
 
-          return matchCat && matchDosage && matchMarket && matchType;
+          const matchSearch =
+            !searchVal ||
+            `${p.name} ${p.composition} ${p.category} ${p.dosage} ${p.strength} ${p.packSize} ${p.description}`
+              .toLowerCase()
+              .includes(searchVal);
+
+          return matchCat && matchDosage && matchType && matchSearch;
         });
 
-        const hasFilter = catVal || dosageVal || (marketVal && !marketVal.includes("global")) || typeVal;
+        const hasFilter = Boolean(searchRaw || catVal || dosageVal || typeVal);
         document.getElementById("filterResetContainer").style.display = hasFilter ? "block" : "none";
+
+        syncCategoryPills(catVal);
+        renderActiveCategoryBanner(catVal);
+
+        if (updateUrl !== false) {
+          syncUrlParams(catVal, dosageVal, typeVal, searchRaw);
+        }
 
         currentPage = 1;
         displayProducts(currentPage);
@@ -864,14 +886,13 @@
       }
 
       function resetFilters() {
+        document.getElementById("inputSearch").value = "";
         document.getElementById("inputCategories").value = "";
         document.getElementById("inputLevel").value = "";
-        document.getElementById("inputLanguage").value = "";
         document.getElementById("inputInstructor").value = "";
-        applyFilter();
+        applyFilter(true);
       }
 
-      // Open Product Details Modal
       function openProductModal(id) {
         const product = products.find((p) => p.id === id);
         if (!product) return;
@@ -879,12 +900,34 @@
         document.getElementById("modalProductName").textContent = product.name;
         document.getElementById("modalProductCategory").textContent = product.category;
         document.getElementById("modalProductDosage").textContent = product.dosage;
+        document.getElementById("modalProductType").textContent = product.type;
         document.getElementById("modalProductDesc").textContent = product.description;
         document.getElementById("modalProductImg").src = product.image;
         document.getElementById("modalProductImg").alt = product.name;
 
+        const specs = [
+          { label: "Composition", value: product.composition },
+          product.strength ? { label: "Strength", value: product.strength } : null,
+          product.packSize ? { label: "Pack Size", value: product.packSize } : null,
+          { label: "Therapeutic Area", value: product.category },
+        ].filter(Boolean);
+
+        document.getElementById("modalSpecsBox").innerHTML = specs
+          .map(
+            (s) => `
+              <div class="modal-spec-row">
+                <span class="modal-spec-label">${escapeHtml(s.label)}:</span>
+                <span class="modal-spec-value">${escapeHtml(s.value)}</span>
+              </div>
+            `
+          )
+          .join("");
+
+        const whatsappDetails = [product.name, product.composition, product.packSize, product.category]
+          .filter(Boolean)
+          .join(" | ");
         const whatsappMsg = encodeURIComponent(
-          `Hello TESKOQ, I would like to enquire about ${product.name} (${product.dosage} - ${product.category}).`
+          `Hello TESKOQ, I would like to enquire about ${whatsappDetails}.`
         );
         document.getElementById(
           "modalProductWhatsApp"
@@ -897,24 +940,85 @@
         }
       }
 
-      // Initialize on page load
+      function resolveCategoryParam(rawCat) {
+        if (!rawCat) return "";
+        const val = rawCat.trim().toLowerCase();
+        const exact = categories.find((c) => c.slug === val);
+        if (exact) return exact.slug;
+        const byName = categories.find(
+          (c) =>
+            c.name.toLowerCase() === val ||
+            c.shortName.toLowerCase() === val ||
+            c.name.toLowerCase().includes(val) ||
+            c.keywords.toLowerCase().includes(val)
+        );
+        return byName ? byName.slug : "";
+      }
+
       document.addEventListener("DOMContentLoaded", function () {
-        displayProducts(1);
-        generatePagination();
+        populateFilterOptions();
+
+        const params = new URLSearchParams(window.location.search);
+        const catParam = params.get("category") || params.get("therapeutic") || "";
+        const dosageParam = params.get("dosage") || "";
+        const typeParam = params.get("type") || "";
+        const qParam = params.get("q") || "";
+        const productParam = params.get("product") || "";
+
+        if (qParam) document.getElementById("inputSearch").value = qParam;
+        if (catParam) {
+          const resolved = resolveCategoryParam(catParam);
+          if (resolved) document.getElementById("inputCategories").value = resolved;
+        }
+        if (dosageParam) {
+          const dosageSelect = document.getElementById("inputLevel");
+          const matchOpt = Array.from(dosageSelect.options).find(
+            (o) => o.value.toLowerCase() === dosageParam.toLowerCase() || o.value.toLowerCase().includes(dosageParam.toLowerCase())
+          );
+          if (matchOpt) dosageSelect.value = matchOpt.value;
+        }
+        if (typeParam) {
+          const typeSelect = document.getElementById("inputInstructor");
+          const matchOpt = Array.from(typeSelect.options).find(
+            (o) => o.value.toLowerCase() === typeParam.toLowerCase()
+          );
+          if (matchOpt) typeSelect.value = matchOpt.value;
+        }
+
+        applyFilter(false);
+
+        if (catParam && !productParam) {
+          setTimeout(scrollToGrid, 150);
+        }
+
+        if (productParam) {
+          const targetProduct = products.find((p) => p.slug === productParam.toLowerCase());
+          if (targetProduct) {
+            openProductModal(targetProduct.id);
+          }
+        }
 
         const filterForm = document.getElementById("productFilterForm");
         if (filterForm) {
           filterForm.addEventListener("submit", function (e) {
             e.preventDefault();
-            applyFilter();
+            applyFilter(true);
           });
         }
 
-        // Live filter on select change
-        ["inputCategories", "inputLevel", "inputLanguage", "inputInstructor"].forEach((id) => {
+        let searchTimer;
+        const searchInput = document.getElementById("inputSearch");
+        if (searchInput) {
+          searchInput.addEventListener("input", function () {
+            clearTimeout(searchTimer);
+            searchTimer = setTimeout(() => applyFilter(true), 180);
+          });
+        }
+
+        ["inputCategories", "inputLevel", "inputInstructor"].forEach((id) => {
           const el = document.getElementById(id);
           if (el) {
-            el.addEventListener("change", applyFilter);
+            el.addEventListener("change", () => applyFilter(true));
           }
         });
       });
