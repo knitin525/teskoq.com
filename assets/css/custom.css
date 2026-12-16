@@ -1182,13 +1182,6 @@ a.product-card:hover *,
   text-decoration: none !important;
 }
 
-/* Compact 3-Column Narrower Card Grid (-30% card width on desktop) */
-.product-grid-narrow {
-  max-width: 940px;
-  margin-left: auto !important;
-  margin-right: auto !important;
-}
-
 .product-section .product-card {
   background-color: #ffffff !important;
   border: 1px solid #e6edf5;
@@ -1197,10 +1190,8 @@ a.product-card:hover *,
   display: flex;
   flex-direction: column;
   width: 100%;
-  max-width: 295px;
-  margin: 0 auto;
   height: 100%;
-  min-height: 410px;
+  min-height: 415px;
   overflow: hidden;
   cursor: pointer;
   transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease, border-color 0.3s ease;
