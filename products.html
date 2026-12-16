@@ -663,12 +663,9 @@
         grid.innerHTML = cardsHTML;
 
         if (showMoreWrap && visibleCount < filteredProducts.length) {
-          const remaining = filteredProducts.length - shownProducts.length;
-          const nextBatch = Math.min(BATCH_SIZE, remaining);
           showMoreWrap.innerHTML = `
             <button type="button" class="btn-show-more" onclick="showMoreProducts()">
               <span>Show More</span>
-              <span class="btn-show-more-count">+${nextBatch} (${remaining} left)</span>
             </button>
           `;
         }
