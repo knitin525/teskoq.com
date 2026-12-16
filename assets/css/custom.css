@@ -1182,6 +1182,13 @@ a.product-card:hover *,
   text-decoration: none !important;
 }
 
+/* Compact 3-Column Narrower Card Grid (-30% card width on desktop) */
+.product-grid-narrow {
+  max-width: 940px;
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+
 .product-section .product-card {
   background-color: #ffffff !important;
   border: 1px solid #e6edf5;
@@ -1189,8 +1196,11 @@ a.product-card:hover *,
   box-shadow: 0 4px 18px rgba(15, 47, 95, 0.05);
   display: flex;
   flex-direction: column;
+  width: 100%;
+  max-width: 295px;
+  margin: 0 auto;
   height: 100%;
-  min-height: 430px;
+  min-height: 410px;
   overflow: hidden;
   cursor: pointer;
   transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease, border-color 0.3s ease;
@@ -1236,8 +1246,8 @@ a.product-card:hover *,
 .product-section .product-card .product-card-img-wrapper {
   background-color: #ffffff !important;
   border-bottom: none !important;
-  height: 275px;
-  padding: 10px 14px;
+  height: 255px;
+  padding: 10px 12px;
   display: flex;
   align-items: center;
   justify-content: center;
