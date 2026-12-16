@@ -607,32 +607,38 @@ canvas#hero-canvas {
    About Us Page (Executive Redesign)
    ========================================================================== */
 .about-hero-intro {
-  padding: clamp(52px, 7vw, 90px) 0;
-  background: #ffffff;
+  padding: clamp(56px, 7vw, 96px) 0;
+  background: linear-gradient(180deg, #ffffff 0%, #f8fbff 100%);
+  position: relative;
+  overflow-x: clip;
 }
 
 .about-eyebrow {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  font-size: 0.78rem;
+  font-size: 0.76rem;
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 1.4px;
-  color: #79b93c;
-  margin-bottom: 0.75rem;
+  letter-spacing: 1.5px;
+  color: #154064;
+  background: rgba(121, 185, 60, 0.12);
+  border: 1px solid rgba(121, 185, 60, 0.3);
+  padding: 5px 13px;
+  border-radius: 999px;
+  margin-bottom: 0.9rem;
 }
 
 .about-eyebrow::before {
   content: "";
-  width: 24px;
-  height: 3px;
+  width: 7px;
+  height: 7px;
   background: #79b93c;
-  border-radius: 2px;
+  border-radius: 50%;
 }
 
 .about-title-xl {
-  font-size: clamp(1.85rem, 3.6vw, 2.75rem);
+  font-size: clamp(1.9rem, 3.6vw, 2.8rem);
   font-weight: 800;
   color: #0f2f5f;
   line-height: 1.18;
@@ -641,49 +647,170 @@ canvas#hero-canvas {
 
 .about-title-xl .highlight {
   color: #79b93c;
+  display: block;
+}
+
+.about-lead-highlight {
+  border-left: 4px solid #79b93c;
+  background: #f3f8fc;
+  border-radius: 0 12px 12px 0;
+  padding: 0.9rem 1.15rem;
+  color: #154064;
+  font-size: 0.98rem;
+  line-height: 1.7;
+  margin-bottom: 1.1rem;
 }
 
 .about-lead-p {
-  font-size: 0.98rem;
+  font-size: 0.96rem;
   color: #475569;
-  line-height: 1.78;
-  margin-bottom: 1rem;
+  line-height: 1.75;
+  margin-bottom: 0.9rem;
 }
 
-.about-visual-frame {
+/* Redesigned Right Visual Showcase Card */
+.about-showcase-card {
+  background: #ffffff;
+  border: 1px solid #e2ebf4;
+  border-radius: 22px;
+  padding: 1rem;
+  box-shadow: 0 22px 52px rgba(15, 47, 95, 0.1);
   position: relative;
-  background: linear-gradient(145deg, #eaf2fa 0%, #f7fafd 100%);
-  border: 1px solid #dce6f2;
-  border-radius: 20px;
-  padding: 1.5rem;
-  box-shadow: 0 18px 44px rgba(15, 47, 95, 0.08);
-  overflow: hidden;
 }
 
-.about-visual-frame img {
+.about-showcase-media {
+  border-radius: 15px;
+  overflow: hidden;
+  background: #f4f7fb;
+}
+
+.about-showcase-media img {
   width: 100%;
   height: auto;
   display: block;
-  border-radius: 12px;
-  object-fit: contain;
+  object-fit: cover;
+  transition: transform 0.45s ease;
 }
 
-.about-floating-pill {
+.about-showcase-card:hover .about-showcase-media img {
+  transform: scale(1.03);
+}
+
+.about-showcase-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 1rem 0.5rem 0.35rem;
+}
+
+.about-showcase-badge {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1 1 240px;
+}
+
+.about-showcase-badge .badge-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 11px;
+  background: #0f2f5f;
+  color: #79b93c;
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  background: #0f2f5f;
-  color: #ffffff;
-  padding: 10px 18px;
-  border-radius: 12px;
-  font-size: 0.85rem;
-  font-weight: 600;
-  margin-top: 1rem;
-  box-shadow: 0 8px 20px rgba(15, 47, 95, 0.18);
+  justify-content: center;
+  font-size: 1.1rem;
+  flex-shrink: 0;
 }
 
-.about-floating-pill i {
-  color: #79b93c;
+.about-showcase-badge .badge-title {
+  display: block;
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: #0f2f5f;
+  line-height: 1.25;
+}
+
+.about-showcase-badge .badge-sub {
+  display: block;
+  font-size: 0.74rem;
+  font-weight: 500;
+  color: #64748b;
+  margin-top: 2px;
+}
+
+.about-showcase-hub {
+  background: #f4f8ec;
+  border: 1px solid #d9ebc5;
+  border-radius: 10px;
+  padding: 7px 13px;
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.about-showcase-hub .hub-tag {
+  display: block;
+  font-size: 0.65rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: #5b9324;
+}
+
+.about-showcase-hub .hub-loc {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #0f2f5f;
+}
+
+.about-showcase-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 0.9rem 0.5rem 0.35rem;
+  margin-top: 0.65rem;
+  border-top: 1px solid #eef3f8;
+}
+
+.about-btn-primary,
+.about-btn-outline {
+  flex: 1 1 150px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border-radius: 10px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-decoration: none !important;
+  transition: all 0.22s ease;
+}
+
+.about-btn-primary {
+  background: #154064;
+  color: #ffffff !important;
+}
+
+.about-btn-primary:hover {
+  background: #79b93c;
+  color: #ffffff !important;
+  transform: translateY(-1px);
+}
+
+.about-btn-outline {
+  background: #f4f8fc;
+  color: #154064 !important;
+  border: 1px solid #dbe5f0;
+}
+
+.about-btn-outline:hover {
+  border-color: #79b93c;
+  background: #f6fbef;
+  color: #154064 !important;
 }
 
 /* Highlights Strip */
@@ -697,20 +824,48 @@ canvas#hero-canvas {
 .about-highlight-chip {
   display: flex;
   align-items: center;
-  gap: 10px;
-  background: #f4f8fc;
+  gap: 12px;
+  background: #ffffff;
   border: 1px solid #e2eaf3;
-  border-radius: 10px;
-  padding: 10px 14px;
-  font-size: 0.86rem;
-  font-weight: 600;
-  color: #0f2f5f;
+  border-radius: 12px;
+  padding: 12px 14px;
+  box-shadow: 0 4px 12px rgba(15, 47, 95, 0.04);
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
-.about-highlight-chip i {
-  color: #79b93c;
-  font-size: 1rem;
+.about-highlight-chip:hover {
+  transform: translateY(-2px);
+  border-color: #79b93c;
+  box-shadow: 0 8px 20px rgba(15, 47, 95, 0.08);
+}
+
+.about-highlight-chip .chip-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
+  background: rgba(121, 185, 60, 0.14);
+  color: #5b9324;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.95rem;
   flex-shrink: 0;
+}
+
+.about-highlight-chip .chip-title {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #0f2f5f;
+  line-height: 1.25;
+}
+
+.about-highlight-chip .chip-sub {
+  display: block;
+  font-size: 0.72rem;
+  color: #64748b;
+  font-weight: 500;
+  margin-top: 2px;
 }
 
 /* Stats Band */
@@ -956,6 +1111,10 @@ canvas#hero-canvas {
   }
   .about-mv-card {
     padding: 1.5rem;
+  }
+  .about-showcase-hub {
+    width: 100%;
+    text-align: left;
   }
 }
 
