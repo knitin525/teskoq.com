@@ -131,8 +131,37 @@ canvas#hero-canvas {
   z-index: 10;
 }
 
+#home .hero-overlay > .container {
+  min-width: 0;
+  max-width: 100%;
+}
+
 #home .hero-content {
+  width: 100%;
   max-width: 600px;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.hero-search,
+.search-bar {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.search-bar-input {
+  flex: 1 1 0%;
+  min-width: 0;
+  width: 100%;
+}
+
+.search-input {
+  flex: 1 1 0%;
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: 100%;
 }
 
 #home .hero-content h1 {
@@ -183,12 +212,19 @@ canvas#hero-canvas {
       rgba(0, 20, 52, 0.36) 100%
     );
   }
+  #home .hero-overlay > .container {
+    display: block !important;
+    width: 100%;
+    max-width: 100%;
+  }
   #home .hero-overlay {
     padding: 1rem 0 !important;
     text-align: center;
   }
   #home .hero-content {
-    max-width: 560px;
+    width: 100% !important;
+    max-width: min(560px, 100%) !important;
+    min-width: 0 !important;
     margin: 0 auto;
   }
   #home .hero-content h1 {
@@ -235,19 +271,26 @@ canvas#hero-canvas {
     animation-delay: 0.4s;
   }
   #home .hero-content h1 {
-    font-size: clamp(1.68rem, 6.6vw, 2.15rem) !important;
+    font-size: clamp(1.52rem, 6.2vw, 2.05rem) !important;
     margin-bottom: 0.85rem;
+    overflow-wrap: break-word;
   }
   #home .hero-subtext {
-    font-size: 0.95rem !important;
-    line-height: 1.65;
-    margin-bottom: 1.5rem;
+    font-size: 0.94rem !important;
+    line-height: 1.62;
+    margin-bottom: 1.45rem;
+    overflow-wrap: break-word;
   }
   .hero-search {
     margin-bottom: 0;
+    width: 100%;
+    max-width: 100%;
   }
   .search-bar {
-    padding: 5px 5px 5px 14px;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0;
+    padding: 5px 5px 5px 12px;
     background: rgba(8, 22, 52, 0.84) !important;
     border-color: rgba(255, 255, 255, 0.3);
     box-shadow: 0 10px 28px rgba(0, 10, 28, 0.38);
@@ -257,11 +300,15 @@ canvas#hero-canvas {
     display: none;
   }
   .search-bar-input {
-    padding-left: 4px;
+    padding-left: 2px;
+    min-width: 0;
+    flex: 1 1 0%;
   }
   .search-input {
     font-size: 16px !important;
     padding: 9px 6px;
+    width: 100% !important;
+    min-width: 0 !important;
   }
   .search-input::placeholder {
     color: rgba(255, 255, 255, 0.65);
@@ -1519,7 +1566,7 @@ a.product-card:hover *,
   #scrollToTopBtn {
     width: 2.6rem;
     height: 2.6rem;
-    bottom: 1rem;
+    bottom: 5.5rem;
     right: 0.85rem;
   }
 }
