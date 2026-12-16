@@ -46,7 +46,7 @@
     <!--    Stylesheets-->
     <!-- ===============================================-->
     <link href="assets/css/theme.css" rel="stylesheet" />
-    <link href="assets/css/custom.css?v=20261216b" rel="stylesheet" />
+    <link href="assets/css/custom.css?v=20261216c" rel="stylesheet" />
 
     <!-- ===============================================-->
     <!--    Google Fonts-->
@@ -391,8 +391,8 @@
     <script src="vendors/is/is.min.js"></script>
     <script src="vendors/fontawesome/all.min.js"></script>
     <script src="assets/js/theme.js"></script>
-    <script src="assets/js/products-data.js?v=20261216b"></script>
-    <script src="assets/js/cristal.js?v=20261216b"></script>
+    <script src="assets/js/products-data.js?v=20261216c"></script>
+    <script src="assets/js/cristal.js?v=20261216c"></script>
 
     <!-- Product Details Modal -->
     <div
@@ -642,7 +642,7 @@
           const packSizeText = product.packSizeClean || product.packSize || "-";
 
           cardsHTML += `
-            <div class="col-md-6 col-lg-4">
+            <div class="col-sm-6 col-md-4 col-lg-3">
               <div class="product-card" role="button" tabindex="0" onclick="openProductModal(${product.id})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openProductModal(${product.id});}">
                 <div class="product-card-top">
                   <h5 class="product-title font-sans-serif">${escapeHtml(product.name)}</h5>
