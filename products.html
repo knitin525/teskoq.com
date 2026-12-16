@@ -46,7 +46,7 @@
     <!--    Stylesheets-->
     <!-- ===============================================-->
     <link href="assets/css/theme.css" rel="stylesheet" />
-    <link href="assets/css/custom.css" rel="stylesheet" />
+    <link href="assets/css/custom.css?v=20261216b" rel="stylesheet" />
 
     <!-- ===============================================-->
     <!--    Google Fonts-->
@@ -217,7 +217,7 @@
 
       <!-- ============================================-->
       <!-- Filter Section =============================-->
-      <section class="py-5 bg-600">
+      <section class="py-5 product-filter-section">
         <div class="container">
           <div class="row mb-4">
             <div class="col-12 text-center text-md-start">
@@ -231,65 +231,38 @@
           </div>
 
           <div class="product-filter-card">
-            <form class="row g-3 align-items-end" id="productFilterForm">
-              <!-- Search by Brand or Composition -->
-              <div class="col-lg-3 col-sm-6">
-                <label class="form-label" for="inputSearch">
-                  Search Product / Composition
-                </label>
+            <!-- Top Search & Pack Type Bar -->
+            <form class="product-filter-topbar" id="productFilterForm">
+              <div class="product-search-wrap">
+                <i class="fas fa-search search-icon"></i>
                 <input
                   type="search"
-                  class="form-control"
                   id="inputSearch"
-                  placeholder="e.g. Pankoq, Cefixime, D3..."
+                  placeholder="Search product name..."
+                  aria-label="Search product name"
                   autocomplete="off"
                 />
               </div>
-
-              <!-- Therapeutic Areas -->
-              <div class="col-lg-3 col-sm-6">
-                <label class="form-label" for="inputCategories">
-                  Therapeutic Area
-                </label>
-                <select class="form-select" id="inputCategories">
-                  <option selected="selected" value="">All Therapeutic Areas</option>
+              <div class="product-packtype-wrap">
+                <select class="form-select" id="inputPackType" aria-label="Filter by Pack Type">
+                  <option selected="selected" value="">All Pack Types</option>
                 </select>
               </div>
-
-              <!-- Dosage Form -->
-              <div class="col-lg-2 col-sm-6">
-                <label class="form-label" for="inputLevel">
-                  Dosage Form
-                </label>
-                <select class="form-select" id="inputLevel">
-                  <option selected="selected" value="">All Dosage Forms</option>
-                </select>
-              </div>
-
-              <!-- Product Type -->
-              <div class="col-lg-2 col-sm-6">
-                <label class="form-label" for="inputInstructor">
-                  Product Type
-                </label>
-                <select class="form-select" id="inputInstructor">
-                  <option selected="selected" value="">All Product Types</option>
-                </select>
-              </div>
-
-              <div class="col-lg-2 col-sm-12">
-                <button class="btn btn-filter-search" type="submit" id="searchBtn">
-                  <i class="fas fa-search"></i>
-                  <span>Search</span>
+              <div id="filterResetContainer" style="display: none;">
+                <button class="btn btn-sm btn-outline-secondary d-flex align-items-center gap-1 px-3 py-2" type="button" onclick="resetFilters()">
+                  <i class="fas fa-times"></i>
+                  <span>Reset</span>
                 </button>
               </div>
             </form>
 
-            <!-- Clickable Therapeutic Category Filter Pills -->
-            <div class="tp-filter-pills-wrap">
-              <span class="tp-filter-pills-label">
-                <i class="fas fa-filter me-1"></i> Filter by Therapeutic Category
-              </span>
-              <div class="tp-filter-pills" id="therapeuticCategoryPills"></div>
+            <!-- Therapy Checkbox Filter Grid -->
+            <div class="therapy-filter-row">
+              <div class="therapy-label-col">
+                <p class="therapy-label-title">Therapy</p>
+                <div class="therapy-label-rule"></div>
+              </div>
+              <div class="therapy-grid" id="therapyGrid"></div>
             </div>
           </div>
         </div>
@@ -300,7 +273,7 @@
       <!-- ============================================-->
       <!-- Product Grid Section with Pagination =======-->
       <!-- ============================================-->
-      <section class="py-5 product-section">
+      <section class="pt-2 pb-5 product-section">
         <div class="container">
           <!-- Active Category Context Banner -->
           <div id="activeCategoryBanner"></div>
@@ -310,12 +283,6 @@
             <p class="text-secondary mb-0 fs--1 fw-medium" id="productCountText">
               Loading products...
             </p>
-            <div id="filterResetContainer" style="display: none;">
-              <button class="btn btn-sm btn-outline-secondary d-flex align-items-center gap-1" type="button" onclick="resetFilters()">
-                <i class="fas fa-times"></i>
-                <span>Clear Filters</span>
-              </button>
-            </div>
           </div>
 
           <!-- Product Grid -->
@@ -424,8 +391,8 @@
     <script src="vendors/is/is.min.js"></script>
     <script src="vendors/fontawesome/all.min.js"></script>
     <script src="assets/js/theme.js"></script>
-    <script src="assets/js/products-data.js"></script>
-    <script src="assets/js/cristal.js"></script>
+    <script src="assets/js/products-data.js?v=20261216b"></script>
+    <script src="assets/js/cristal.js?v=20261216b"></script>
 
     <!-- Product Details Modal -->
     <div
@@ -438,11 +405,11 @@
       <div class="modal-dialog modal-dialog-centered modal-lg">
         <div
           class="modal-content border-0 shadow-lg"
-          style="border-radius: 12px; overflow: hidden;"
+          style="border-radius: 14px; overflow: hidden;"
         >
           <div
             class="modal-header text-white"
-            style="background-color: #154064; padding: 1.1rem 1.5rem;"
+            style="background-color: #154064; padding: 1.05rem 1.5rem;"
           >
             <h5 class="modal-title fw-bold text-white mb-0" id="productModalLabel">
               Product Details
@@ -454,19 +421,19 @@
               aria-label="Close"
             ></button>
           </div>
-          <div class="modal-body p-4">
+          <div class="modal-body p-4 bg-white">
             <div class="row g-4 align-items-center">
               <div class="col-md-5 text-center">
                 <div
                   class="p-3 rounded-3"
-                  style="background-color: #f8fafc; border: 1px solid #edf2f7;"
+                  style="background-color: #ffffff; border: 1px solid #eef2f6;"
                 >
                   <img
                     id="modalProductImg"
                     src=""
                     alt=""
                     class="img-fluid"
-                    style="max-height: 280px; object-fit: contain;"
+                    style="max-height: 270px; object-fit: contain; background-color: #ffffff;"
                   />
                 </div>
               </div>
@@ -477,16 +444,6 @@
                     style="background-color: #79b93c; color: white; font-weight: 600; font-size: 0.78rem; padding: 0.4rem 0.75rem;"
                     id="modalProductCategory"
                   ></span>
-                  <span
-                    class="badge"
-                    style="background-color: #e2e8f0; color: #154064; font-weight: 600; font-size: 0.78rem; padding: 0.4rem 0.75rem;"
-                    id="modalProductDosage"
-                  ></span>
-                  <span
-                    class="badge"
-                    style="background-color: #eef5fb; color: #2f5b88; font-weight: 600; font-size: 0.78rem; padding: 0.4rem 0.75rem;"
-                    id="modalProductType"
-                  ></span>
                 </div>
                 <h4
                   class="fw-bold mb-3"
@@ -494,11 +451,6 @@
                   id="modalProductName"
                 ></h4>
                 <div class="modal-specs-box" id="modalSpecsBox"></div>
-                <p
-                  class="text-secondary mb-4"
-                  id="modalProductDesc"
-                  style="line-height: 1.65; font-size: 0.94rem;"
-                ></p>
                 <div class="d-flex flex-wrap gap-2">
                   <a
                     id="modalProductWhatsApp"
@@ -527,7 +479,7 @@
       </div>
     </div>
 
-    <!-- Product Logic, Therapeutic Filters & Pagination Script -->
+    <!-- Product Logic, Therapy Filter & Pagination Script -->
     <script>
       const categories = window.TESKOQ_CATEGORIES || [];
       const categoryMap = window.TESKOQ_CATEGORY_MAP || {};
@@ -535,6 +487,7 @@
 
       const PRODUCTS_PER_PAGE = 12;
       let currentPage = 1;
+      let selectedCategorySlug = "";
       let filteredProducts = [...products];
 
       function escapeHtml(str) {
@@ -546,84 +499,63 @@
           .replace(/'/g, "&#39;");
       }
 
-      // Build category counts once
       const categoryCounts = {};
       products.forEach((p) => {
         categoryCounts[p.categorySlug] = (categoryCounts[p.categorySlug] || 0) + 1;
       });
 
       function populateFilterOptions() {
-        const catSelect = document.getElementById("inputCategories");
-        const dosageSelect = document.getElementById("inputLevel");
-        const typeSelect = document.getElementById("inputInstructor");
-        const pillsWrap = document.getElementById("therapeuticCategoryPills");
+        const packTypeSelect = document.getElementById("inputPackType");
+        const therapyGrid = document.getElementById("therapyGrid");
 
-        if (catSelect) {
-          catSelect.innerHTML = `<option value="">All Therapeutic Areas (${products.length})</option>`;
-          categories.forEach((cat) => {
-            const count = categoryCounts[cat.slug] || 0;
+        if (packTypeSelect) {
+          const packTypes = Array.from(new Set(products.map((p) => p.packType))).sort();
+          packTypeSelect.innerHTML = `<option value="">All Pack Types</option>`;
+          packTypes.forEach((pt) => {
             const opt = document.createElement("option");
-            opt.value = cat.slug;
-            opt.textContent = `${cat.name} (${count})`;
-            catSelect.appendChild(opt);
+            opt.value = pt;
+            opt.textContent = pt;
+            packTypeSelect.appendChild(opt);
           });
         }
 
-        if (dosageSelect) {
-          const dosages = Array.from(new Set(products.map((p) => p.dosage))).sort();
-          dosageSelect.innerHTML = `<option value="">All Dosage Forms</option>`;
-          dosages.forEach((d) => {
-            const opt = document.createElement("option");
-            opt.value = d;
-            opt.textContent = d;
-            dosageSelect.appendChild(opt);
-          });
-        }
-
-        if (typeSelect) {
-          const types = Array.from(new Set(products.map((p) => p.type))).sort();
-          typeSelect.innerHTML = `<option value="">All Product Types</option>`;
-          types.forEach((t) => {
-            const opt = document.createElement("option");
-            opt.value = t;
-            opt.textContent = t;
-            typeSelect.appendChild(opt);
-          });
-        }
-
-        if (pillsWrap) {
-          let pillsHTML = `
-            <button type="button" class="tp-cat-pill active" data-cat="">
-              <span>All Products</span>
-              <span class="pill-count">${products.length}</span>
+        if (therapyGrid) {
+          let html = `
+            <button type="button" class="therapy-option active" data-cat="">
+              <span class="therapy-check"><i class="fas fa-check"></i></span>
+              <i class="fas fa-th-large therapy-icon"></i>
+              <span class="therapy-name">All</span>
             </button>
           `;
+
           categories.forEach((cat) => {
-            const count = categoryCounts[cat.slug] || 0;
-            pillsHTML += `
-              <button type="button" class="tp-cat-pill" data-cat="${escapeHtml(cat.slug)}">
-                <span>${escapeHtml(cat.shortName)}</span>
-                <span class="pill-count">${count}</span>
+            if ((categoryCounts[cat.slug] || 0) === 0) return;
+            html += `
+              <button type="button" class="therapy-option" data-cat="${escapeHtml(cat.slug)}">
+                <span class="therapy-check"><i class="fas fa-check"></i></span>
+                <i class="${escapeHtml(cat.icon || "fas fa-pills")} therapy-icon"></i>
+                <span class="therapy-name">${escapeHtml(cat.shortName)}</span>
               </button>
             `;
           });
-          pillsWrap.innerHTML = pillsHTML;
 
-          pillsWrap.addEventListener("click", function (e) {
-            const btn = e.target.closest(".tp-cat-pill");
+          therapyGrid.innerHTML = html;
+
+          therapyGrid.addEventListener("click", function (e) {
+            const btn = e.target.closest(".therapy-option");
             if (!btn) return;
             const slug = btn.getAttribute("data-cat") || "";
-            if (catSelect) catSelect.value = slug;
+            selectedCategorySlug = slug;
             applyFilter(true);
           });
         }
       }
 
-      function syncCategoryPills(selectedSlug) {
-        const pills = document.querySelectorAll("#therapeuticCategoryPills .tp-cat-pill");
-        pills.forEach((pill) => {
-          const slug = pill.getAttribute("data-cat") || "";
-          pill.classList.toggle("active", slug === selectedSlug);
+      function syncTherapyGrid(selectedSlug) {
+        const options = document.querySelectorAll("#therapyGrid .therapy-option");
+        options.forEach((opt) => {
+          const slug = opt.getAttribute("data-cat") || "";
+          opt.classList.toggle("active", slug === selectedSlug);
         });
       }
 
@@ -641,21 +573,15 @@
         bannerEl.innerHTML = `
           <div class="active-category-banner">
             <div>
-              <div class="text-uppercase fw-bold" style="font-size: 0.72rem; letter-spacing: 0.8px; color: #79b93c;">
-                Therapeutic Area Filter Active
-              </div>
-              <h4 class="fw-bold mb-1" style="color: #154064;">
+              <h5 class="fw-bold mb-0" style="color: #154064;">
                 ${escapeHtml(cat.name)}
-                <span class="badge ms-2 align-middle" style="background-color: #154064; font-size: 0.76rem;">
+                <span class="badge ms-2 align-middle" style="background-color: #79b93c; font-size: 0.74rem;">
                   ${totalInCat} ${totalInCat === 1 ? "Product" : "Products"}
                 </span>
-              </h4>
-              <p class="mb-0 text-secondary" style="font-size: 0.88rem;">
-                ${escapeHtml(cat.description)}
-              </p>
+              </h5>
             </div>
             <button type="button" class="btn btn-sm btn-outline-primary fw-semibold" onclick="resetFilters()">
-              <i class="fas fa-th-large me-1"></i> View All ${products.length} Products
+              <i class="fas fa-th-large me-1"></i> Show All Products
             </button>
           </div>
         `;
@@ -671,19 +597,18 @@
         grid.innerHTML = "";
 
         if (filteredProducts.length === 0) {
-          const catSlug = document.getElementById("inputCategories").value;
-          const activeCat = catSlug && categoryMap[catSlug];
-          countText.textContent = "0 products matching your current filter";
+          const activeCat = selectedCategorySlug && categoryMap[selectedCategorySlug];
+          countText.textContent = "0 products found";
           grid.innerHTML = `
             <div class="col-12 text-center py-5">
               <i class="fas fa-prescription-bottle-alt fs-5 text-muted mb-3 d-block"></i>
               <h4 class="fw-bold" style="color: #154064;">
                 ${activeCat ? `${escapeHtml(activeCat.name)} — Portfolio Expanding Soon` : "No Matching Products Found"}
               </h4>
-              <p class="text-muted mx-auto" style="max-width: 520px;">
+              <p class="text-muted mx-auto" style="max-width: 500px;">
                 ${activeCat
-                  ? "Formulations for this therapeutic segment are currently being onboarded. Browse all available products or enquire with our team for upcoming launches."
-                  : "Try adjusting your search keywords, therapeutic area, or dosage form filter."}
+                  ? "Products for this therapeutic category are being added soon. View all available products or contact our team on WhatsApp."
+                  : "Try adjusting your search or selected filters."}
               </p>
               <div class="d-flex flex-wrap justify-content-center gap-2 mt-3">
                 <button class="btn btn-outline-primary" type="button" onclick="resetFilters()">
@@ -713,34 +638,30 @@
 
         let cardsHTML = "";
         pageProducts.forEach((product) => {
-          const metaParts = [];
-          if (product.strength) metaParts.push(product.strength);
-          if (product.packSize) metaParts.push(product.packSize);
-          const metaHTML = metaParts.length
-            ? `<div class="product-meta-line">${metaParts
-                .map((m) => `<span class="product-meta-chip">${escapeHtml(m)}</span>`)
-                .join("")}</div>`
-            : "";
+          const packTypeText = product.packType || product.dosage || "-";
+          const packSizeText = product.packSizeClean || product.packSize || "-";
 
           cardsHTML += `
             <div class="col-md-6 col-lg-4">
-              <div class="product-card">
+              <div class="product-card" role="button" tabindex="0" onclick="openProductModal(${product.id})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openProductModal(${product.id});}">
+                <div class="product-card-top">
+                  <h5 class="product-title font-sans-serif">${escapeHtml(product.name)}</h5>
+                  <div class="product-card-accent"></div>
+                </div>
                 <div class="product-card-img-wrapper">
                   <img src="${escapeHtml(product.image)}" alt="${escapeHtml(product.name)}" loading="lazy" />
                 </div>
-                <div class="card-body">
-                  <div class="d-flex flex-wrap gap-1 mb-2">
-                    <span class="badge" style="background-color: #e8f4dc; color: #4b801e; font-weight: 600; font-size: 0.72rem;">${escapeHtml(product.categoryShort)}</span>
-                    <span class="badge" style="background-color: #f1f5f9; color: #475569; font-weight: 600; font-size: 0.72rem;">${escapeHtml(product.dosage)}</span>
+                <div class="product-card-specs">
+                  <div class="product-card-specs-grid">
+                    <div class="product-spec-col">
+                      <span class="product-spec-label">Pack Type</span>
+                      <span class="product-spec-value">${escapeHtml(packTypeText)}</span>
+                    </div>
+                    <div class="product-spec-col">
+                      <span class="product-spec-label">Pack Size</span>
+                      <span class="product-spec-value">${escapeHtml(packSizeText)}</span>
+                    </div>
                   </div>
-                  <h5 class="product-title font-sans-serif">${escapeHtml(product.name)}</h5>
-                  <div class="product-composition" title="${escapeHtml(product.composition)}">${escapeHtml(product.composition)}</div>
-                  ${metaHTML}
-                  <p class="product-description">${escapeHtml(product.description)}</p>
-                  <button class="view-details-btn" type="button" onclick="openProductModal(${product.id})">
-                    <span>View Details</span>
-                    <i class="fas fa-arrow-right"></i>
-                  </button>
                 </div>
               </div>
             </div>
@@ -827,12 +748,11 @@
         }
       }
 
-      function syncUrlParams(catVal, dosageVal, typeVal, searchVal) {
+      function syncUrlParams(catVal, packTypeVal, searchVal) {
         if (!window.history || !window.history.replaceState) return;
         const params = new URLSearchParams();
         if (catVal) params.set("category", catVal);
-        if (dosageVal) params.set("dosage", dosageVal);
-        if (typeVal) params.set("type", typeVal);
+        if (packTypeVal) params.set("dosage", packTypeVal);
         if (searchVal) params.set("q", searchVal);
         const queryString = params.toString();
         const newUrl = window.location.pathname + (queryString ? `?${queryString}` : "");
@@ -842,9 +762,8 @@
       function applyFilter(updateUrl) {
         const searchRaw = (document.getElementById("inputSearch").value || "").trim();
         const searchVal = searchRaw.toLowerCase();
-        const catVal = (document.getElementById("inputCategories").value || "").trim();
-        const dosageVal = (document.getElementById("inputLevel").value || "").trim();
-        const typeVal = (document.getElementById("inputInstructor").value || "").trim();
+        const catVal = selectedCategorySlug;
+        const packTypeVal = (document.getElementById("inputPackType").value || "").trim();
 
         filteredProducts = products.filter((p) => {
           const matchCat =
@@ -852,32 +771,28 @@
             p.categorySlug === catVal ||
             p.category.toLowerCase().includes(catVal.toLowerCase());
 
-          const matchDosage =
-            !dosageVal ||
-            p.dosage.toLowerCase() === dosageVal.toLowerCase() ||
-            p.dosage.toLowerCase().includes(dosageVal.toLowerCase());
-
-          const matchType =
-            !typeVal ||
-            p.type.toLowerCase() === typeVal.toLowerCase();
+          const matchPackType =
+            !packTypeVal ||
+            p.packType.toLowerCase() === packTypeVal.toLowerCase() ||
+            p.dosage.toLowerCase().includes(packTypeVal.toLowerCase());
 
           const matchSearch =
             !searchVal ||
-            `${p.name} ${p.composition} ${p.category} ${p.dosage} ${p.strength} ${p.packSize} ${p.description}`
+            `${p.name} ${p.packType} ${p.packSize} ${p.category} ${p.composition}`
               .toLowerCase()
               .includes(searchVal);
 
-          return matchCat && matchDosage && matchType && matchSearch;
+          return matchCat && matchPackType && matchSearch;
         });
 
-        const hasFilter = Boolean(searchRaw || catVal || dosageVal || typeVal);
+        const hasFilter = Boolean(searchRaw || catVal || packTypeVal);
         document.getElementById("filterResetContainer").style.display = hasFilter ? "block" : "none";
 
-        syncCategoryPills(catVal);
+        syncTherapyGrid(catVal);
         renderActiveCategoryBanner(catVal);
 
         if (updateUrl !== false) {
-          syncUrlParams(catVal, dosageVal, typeVal, searchRaw);
+          syncUrlParams(catVal, packTypeVal, searchRaw);
         }
 
         currentPage = 1;
@@ -887,9 +802,8 @@
 
       function resetFilters() {
         document.getElementById("inputSearch").value = "";
-        document.getElementById("inputCategories").value = "";
-        document.getElementById("inputLevel").value = "";
-        document.getElementById("inputInstructor").value = "";
+        document.getElementById("inputPackType").value = "";
+        selectedCategorySlug = "";
         applyFilter(true);
       }
 
@@ -899,18 +813,14 @@
 
         document.getElementById("modalProductName").textContent = product.name;
         document.getElementById("modalProductCategory").textContent = product.category;
-        document.getElementById("modalProductDosage").textContent = product.dosage;
-        document.getElementById("modalProductType").textContent = product.type;
-        document.getElementById("modalProductDesc").textContent = product.description;
         document.getElementById("modalProductImg").src = product.image;
         document.getElementById("modalProductImg").alt = product.name;
 
         const specs = [
-          { label: "Composition", value: product.composition },
-          product.strength ? { label: "Strength", value: product.strength } : null,
-          product.packSize ? { label: "Pack Size", value: product.packSize } : null,
+          { label: "Pack Type", value: product.packType || product.dosage },
+          { label: "Pack Size", value: product.packSizeClean || product.packSize || "-" },
           { label: "Therapeutic Area", value: product.category },
-        ].filter(Boolean);
+        ];
 
         document.getElementById("modalSpecsBox").innerHTML = specs
           .map(
@@ -923,7 +833,12 @@
           )
           .join("");
 
-        const whatsappDetails = [product.name, product.composition, product.packSize, product.category]
+        const whatsappDetails = [
+          product.name,
+          product.packType,
+          product.packSizeClean || product.packSize,
+          product.category,
+        ]
           .filter(Boolean)
           .join(" | ");
         const whatsappMsg = encodeURIComponent(
@@ -961,28 +876,21 @@
         const params = new URLSearchParams(window.location.search);
         const catParam = params.get("category") || params.get("therapeutic") || "";
         const dosageParam = params.get("dosage") || "";
-        const typeParam = params.get("type") || "";
         const qParam = params.get("q") || "";
         const productParam = params.get("product") || "";
 
         if (qParam) document.getElementById("inputSearch").value = qParam;
         if (catParam) {
-          const resolved = resolveCategoryParam(catParam);
-          if (resolved) document.getElementById("inputCategories").value = resolved;
+          selectedCategorySlug = resolveCategoryParam(catParam);
         }
         if (dosageParam) {
-          const dosageSelect = document.getElementById("inputLevel");
-          const matchOpt = Array.from(dosageSelect.options).find(
-            (o) => o.value.toLowerCase() === dosageParam.toLowerCase() || o.value.toLowerCase().includes(dosageParam.toLowerCase())
+          const packSelect = document.getElementById("inputPackType");
+          const matchOpt = Array.from(packSelect.options).find(
+            (o) =>
+              o.value.toLowerCase() === dosageParam.toLowerCase() ||
+              o.value.toLowerCase().includes(dosageParam.toLowerCase())
           );
-          if (matchOpt) dosageSelect.value = matchOpt.value;
-        }
-        if (typeParam) {
-          const typeSelect = document.getElementById("inputInstructor");
-          const matchOpt = Array.from(typeSelect.options).find(
-            (o) => o.value.toLowerCase() === typeParam.toLowerCase()
-          );
-          if (matchOpt) typeSelect.value = matchOpt.value;
+          if (matchOpt) packSelect.value = matchOpt.value;
         }
 
         applyFilter(false);
@@ -1015,12 +923,10 @@
           });
         }
 
-        ["inputCategories", "inputLevel", "inputInstructor"].forEach((id) => {
-          const el = document.getElementById(id);
-          if (el) {
-            el.addEventListener("change", () => applyFilter(true));
-          }
-        });
+        const packTypeSelect = document.getElementById("inputPackType");
+        if (packTypeSelect) {
+          packTypeSelect.addEventListener("change", () => applyFilter(true));
+        }
       });
     </script>
 

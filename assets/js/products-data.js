@@ -10,6 +10,7 @@
       slug: "gastrointestinal",
       name: "Gastrointestinal & Digestive Care",
       shortName: "Gastrointestinal",
+      icon: "fas fa-notes-medical",
       description: "Digestive health and gastrointestinal care.",
       image: "assets/img/therapeutic/01-gastrointestinal.jpg",
       keywords: "gastrointestinal digestive care stomach acid reflux ulcer liver gastro",
@@ -18,6 +19,7 @@
       slug: "antibiotics",
       name: "Anti-Biotics",
       shortName: "Anti-Biotics",
+      icon: "fas fa-shield-virus",
       description: "Pharmaceutical solutions for infectious diseases.",
       image: "assets/img/therapeutic/02-antibiotics.jpg",
       keywords: "anti-biotics antibiotics infectious diseases bacteria infection",
@@ -26,6 +28,7 @@
       slug: "pain-inflammation",
       name: "Pain & Inflammation",
       shortName: "Pain & Inflammation",
+      icon: "fas fa-hand-holding-medical",
       description: "Musculoskeletal and inflammatory care.",
       image: "assets/img/therapeutic/03-pain.jpg",
       keywords: "pain inflammation musculoskeletal joint relief arthritis analgesic",
@@ -34,6 +37,7 @@
       slug: "respiratory",
       name: "Respiratory Anti-Cold & Anti Allergy Care",
       shortName: "Respiratory & Anti-Allergy",
+      icon: "fas fa-lungs",
       description: "Respiratory health and allergy care.",
       image: "assets/img/therapeutic/04-respiratory.jpg",
       keywords: "respiratory anti-cold anti allergy care lungs asthma cough sinus",
@@ -42,6 +46,7 @@
       slug: "antifungals",
       name: "Antifungals",
       shortName: "Antifungals",
+      icon: "fas fa-microscope",
       description: "Kill fungi or stop them from growing to clear fungal infections.",
       image: "assets/img/therapeutic/05-antifungals.jpg",
       keywords: "antifungals fungal infections skin mycology",
@@ -50,6 +55,7 @@
       slug: "nutraceuticals",
       name: "Nutraceuticals & Wellness",
       shortName: "Nutraceuticals & Wellness",
+      icon: "fas fa-capsules",
       description: "Nutritional supplementation and well-being.",
       image: "assets/img/therapeutic/06-nutraceuticals.jpg",
       keywords: "nutraceuticals wellness vitamins minerals nutritional supplementation",
@@ -58,6 +64,7 @@
       slug: "neurocare",
       name: "Neurocare",
       shortName: "Neurocare",
+      icon: "fas fa-brain",
       description: "Neurological and nerve health support.",
       image: "assets/img/therapeutic/07-neurocare.jpg",
       keywords: "neurocare neurology cns brain nerve health neuropathy",
@@ -66,6 +73,7 @@
       slug: "dermatology",
       name: "Dermatology",
       shortName: "Dermatology",
+      icon: "fas fa-allergies",
       description: "Skin health and dermatological care.",
       image: "assets/img/therapeutic/08-dermatology.jpg",
       keywords: "dermatology skin health dermal care rash derma",
@@ -74,6 +82,7 @@
       slug: "paediatrics",
       name: "Paediatrics",
       shortName: "Paediatrics",
+      icon: "fas fa-baby",
       description: "Focused on the health and medical care of babies, children, and teenagers.",
       image: "assets/img/therapeutic/09-paediatrics.jpg",
       keywords: "paediatrics pediatrics child babies teenagers infant care junior",
@@ -82,6 +91,7 @@
       slug: "gynaecology",
       name: "Gynaecology & Infertility Care",
       shortName: "Gynaecology",
+      icon: "fas fa-venus",
       description: "Supports and treats women's reproductive health issues.",
       image: "assets/img/therapeutic/10-gynaecology.jpg",
       keywords: "gynaecology gynecology infertility care women reproductive health",
@@ -90,6 +100,7 @@
       slug: "haematinics",
       name: "Haematinics & Anti-Anaemics",
       shortName: "Haematinics",
+      icon: "fas fa-tint",
       description: "Haematinics supply blood-building nutrients.",
       image: "assets/img/therapeutic/11-haematinics.jpg",
       keywords: "haematinics anti-anaemics anemia blood iron hemoglobin",
@@ -98,6 +109,7 @@
       slug: "oral-dental",
       name: "Oral & Dental Care",
       shortName: "Oral & Dental",
+      icon: "fas fa-tooth",
       description: "Oral hygiene and dental health.",
       image: "assets/img/therapeutic/12-oral-dental.jpg",
       keywords: "oral dental care teeth hygiene gums mouth",
@@ -106,6 +118,7 @@
       slug: "orthopaedic",
       name: "Orthopaedic & Bone Health Care",
       shortName: "Orthopaedic",
+      icon: "fas fa-bone",
       description: "Prevents, diagnoses, & treats bones, joints, and muscles.",
       image: "assets/img/therapeutic/13-orthopaedic.jpg",
       keywords: "orthopaedic orthopedic bone health joints muscles calcium vitamin d3",
@@ -114,6 +127,7 @@
       slug: "ent-vestibular",
       name: "ENT & Vestibular Care",
       shortName: "ENT & Vestibular",
+      icon: "fas fa-deaf",
       description: "Treats ear, nose, & throat problems.",
       image: "assets/img/therapeutic/14-ent-vestibular.jpg",
       keywords: "ent vestibular care ear nose throat vertigo balance",
@@ -122,6 +136,7 @@
       slug: "general-health",
       name: "General Health Care & Therapeutics",
       shortName: "General Healthcare",
+      icon: "fas fa-briefcase-medical",
       description: "Prevents illness, manages everyday health, and treats diseases.",
       image: "assets/img/therapeutic/15-general-health.jpg",
       keywords: "general health care therapeutics everyday medicine wellness",
@@ -130,6 +145,7 @@
       slug: "cardiac-diabetic",
       name: "Cardiac & Diabetic Care",
       shortName: "Cardiac & Diabetic",
+      icon: "fas fa-heartbeat",
       description: "Prevents and manages heart disease & diabetes.",
       image: "assets/img/therapeutic/16-cardiac-diabetic.jpg",
       keywords: "cardiac diabetic care heart cardiology diabetes blood sugar hypertension",
@@ -138,6 +154,7 @@
       slug: "nutrition-protein",
       name: "Advance Nutrition & Protein Care",
       shortName: "Nutrition & Protein",
+      icon: "fas fa-mortar-pestle",
       description: "For muscle growth, recovery, & daily nutrition.",
       image: "assets/img/therapeutic/17-nutrition-protein.jpg",
       keywords: "advance nutrition protein care muscle growth recovery daily nutrikoq",
@@ -146,6 +163,7 @@
       slug: "hair-scalp",
       name: "Advance Hair & Scalp Care",
       shortName: "Hair & Scalp",
+      icon: "fas fa-spa",
       description: "Cleanses the scalp, controls dandruff and excess oil, & strengthens hair.",
       image: "assets/img/therapeutic/18-hair-scalp.jpg",
       keywords: "advance hair scalp care dandruff oil follicle strength",
@@ -1280,6 +1298,34 @@
     },
   ];
 
+  function derivePackType(p) {
+    const n = (p.name || "").toLowerCase();
+    const d = p.dosage || "";
+    if (d === "Tablets") return "Tablets";
+    if (d === "Capsules") return "Capsules";
+    if (d === "Injections") return "Injection";
+    if (d === "Dry Syrups") return n.includes("drops") ? "Drops" : "Dry Syrup";
+    if (d === "Syrups & Suspensions") {
+      if (n.includes("nano shot")) return "Nano Shot";
+      if (n.includes("suspension")) return "Suspension";
+      return "Syrup";
+    }
+    if (d === "Topicals & Powders") return n.includes("gel") ? "Gel" : "Powder";
+    if (d === "Respules & Nasal Drops") return n.includes("oxy") ? "Nasal Drops" : "Respules";
+    if (d === "Oral Care") return n.includes("active fresh") || n.includes("mouth") ? "Mouth Wash" : "Toothpaste";
+    if (d === "Protein Powders") return "Protein Powder";
+    if (d === "Diagnostic Kits") return "Test Kit";
+    return d;
+  }
+
+  function cleanPackSize(raw) {
+    if (!raw) return "";
+    return raw
+      .replace(/\s*(Softgel\s+)?(Tablets|Capsules)$/i, "")
+      .replace(/^Alu-Alu\s+/i, "")
+      .trim();
+  }
+
   const TESKOQ_PRODUCTS = rawProducts.map(function (p, index) {
     const cat = categoryMap[p.categorySlug] || {
       name: p.categorySlug,
@@ -1294,6 +1340,8 @@
       slug: slug,
       category: cat.name,
       categoryShort: cat.shortName,
+      packType: derivePackType(p),
+      packSizeClean: cleanPackSize(p.packSize),
       market: "India & Global Markets",
     });
   });
