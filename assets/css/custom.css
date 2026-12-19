@@ -36,22 +36,271 @@ canvas {
 }
 
 /* ==========================================================================
-   Parallax Banners (All Inner Pages)
+   Inner Page Heading Banners (Executive Pharmaceutical Redesign)
+   Note: Homepage #home hero banner is intentionally unaffected.
    ========================================================================== */
 .parallax-banner {
   position: relative;
-  padding: clamp(72px, 10vw, 120px) 0;
-  background-attachment: fixed;
+  display: flex;
+  align-items: center;
+  min-height: clamp(235px, 24vw, 300px);
+  padding: clamp(54px, 5.8vw, 82px) 0;
+  background-color: #071b36;
+  background-image: url("../img/gallery/inner-page-banner.jpg") !important;
+  background-attachment: scroll !important;
   background-size: cover;
-  background-position: center;
+  background-position: right center;
+  background-repeat: no-repeat;
+  overflow: hidden;
+}
+
+.parallax-banner::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      ellipse 52% 90% at 10% 100%,
+      rgba(121, 185, 60, 0.14) 0%,
+      rgba(121, 185, 60, 0) 68%
+    ),
+    linear-gradient(
+      96deg,
+      rgba(6, 22, 46, 0.94) 0%,
+      rgba(10, 32, 62, 0.78) 46%,
+      rgba(12, 43, 75, 0.34) 76%,
+      rgba(8, 28, 54, 0.18) 100%
+    );
+}
+
+.parallax-banner::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    #79b93c 0%,
+    #9fe654 26%,
+    rgba(21, 64, 100, 0.45) 68%,
+    rgba(7, 27, 54, 0.1) 100%
+  );
+}
+
+.parallax-banner .container {
+  position: relative;
+  z-index: 3;
+}
+
+.parallax-banner .row {
+  justify-content: flex-start;
+}
+
+.page-banner-content {
+  max-width: 660px;
+  text-align: left;
+}
+
+.page-banner-breadcrumb {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 5px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  line-height: 1.2;
+}
+
+.page-banner-breadcrumb a {
+  color: rgba(226, 238, 250, 0.86);
+  text-decoration: none !important;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: color 0.2s ease;
+}
+
+.page-banner-breadcrumb a:hover,
+.page-banner-breadcrumb a:focus {
+  color: #ffffff;
+}
+
+.page-banner-breadcrumb .bc-sep {
+  color: rgba(255, 255, 255, 0.42);
+  font-size: 0.68rem;
+}
+
+.page-banner-breadcrumb .bc-current {
+  color: #9fe654;
+}
+
+.page-banner-title {
+  font-family: "Poppins", sans-serif;
+  font-size: clamp(2rem, 4vw, 3.15rem);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.12;
+  color: #ffffff;
+  margin: 0.9rem 0 0.75rem;
+  text-shadow: 0 2px 18px rgba(4, 14, 30, 0.48);
+}
+
+.page-banner-rule {
+  width: 58px;
+  height: 4px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #79b93c 0%, #9fe654 100%);
+  margin: 0 0 0.95rem;
+}
+
+.page-banner-subtitle {
+  font-family: "Poppins", sans-serif;
+  font-size: clamp(0.93rem, 1.3vw, 1.04rem);
+  font-weight: 400;
+  line-height: 1.6;
+  color: rgba(229, 239, 250, 0.88);
+  max-width: 650px;
+  margin: 0;
+  text-shadow: 0 1px 10px rgba(4, 14, 30, 0.4);
+}
+
+/* Fallback if any legacy .parallax-banner__glass wrapper remains */
+.parallax-banner__glass {
+  background: transparent !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  border-radius: 0 !important;
+  color: #ffffff !important;
+  max-width: 660px;
 }
 
 .parallax-banner__glass h2,
 .parallax-banner__glass h1 {
-  font-size: clamp(1.85rem, 4vw, 3.15rem);
+  font-family: "Poppins", sans-serif;
+  font-size: clamp(2rem, 4vw, 3.15rem);
   font-weight: 700;
-  margin-bottom: 10px;
-  line-height: 1.15;
+  letter-spacing: -0.025em;
+  line-height: 1.12;
+  color: #ffffff !important;
+  margin-bottom: 0.75rem;
+  text-shadow: 0 2px 18px rgba(4, 14, 30, 0.48);
+}
+
+.parallax-banner__glass .divider {
+  width: 58px;
+  height: 4px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #79b93c 0%, #9fe654 100%);
+  margin: 0;
+}
+
+/* Single Blog Executive Banner Override */
+.single-blog-hero.parallax-banner {
+  min-height: clamp(260px, 27vw, 340px);
+  padding: clamp(62px, 6.8vw, 96px) 0;
+  background-position: right center;
+}
+
+.single-blog-hero.parallax-banner::before {
+  background:
+    radial-gradient(
+      ellipse 56% 85% at 50% 100%,
+      rgba(121, 185, 60, 0.14) 0%,
+      rgba(121, 185, 60, 0) 68%
+    ),
+    linear-gradient(
+      115deg,
+      rgba(6, 22, 46, 0.90) 0%,
+      rgba(10, 32, 62, 0.80) 52%,
+      rgba(12, 43, 75, 0.62) 100%
+    );
+}
+
+.single-blog-hero.parallax-banner .row {
+  justify-content: center;
+}
+
+.single-blog-hero__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 14px;
+  border-radius: 999px;
+  background: rgba(121, 185, 60, 0.16);
+  border: 1px solid rgba(159, 230, 84, 0.42);
+  color: #b7f079;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+}
+
+.single-blog-hero__eyebrow::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #9fe654;
+}
+
+.single-blog-hero .single-blog-hero__title {
+  font-family: "Poppins", sans-serif;
+  font-size: clamp(1.75rem, 3.6vw, 2.75rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  color: #ffffff;
+  text-shadow: 0 2px 18px rgba(4, 14, 30, 0.5);
+  margin-bottom: 0.95rem;
+}
+
+.single-blog-hero .single-blog-hero__rule {
+  width: 58px;
+  height: 4px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #79b93c 0%, #9fe654 100%);
+  margin: 0 auto 1rem;
+}
+
+.single-blog-hero .breadcrumb {
+  background: rgba(255, 255, 255, 0.08) !important;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 999px;
+  padding: 6px 16px !important;
+  font-size: 0.78rem;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.single-blog-hero .breadcrumb a {
+  color: rgba(235, 243, 252, 0.9) !important;
+  text-decoration: none;
+}
+
+.single-blog-hero .breadcrumb a:hover {
+  color: #9fe654 !important;
+}
+
+.single-blog-hero .breadcrumb .active {
+  color: #9fe654 !important;
+  font-weight: 500;
 }
 
 @media (max-width: 991.98px) {
@@ -60,21 +309,61 @@ canvas {
   .making-difference-section {
     background-attachment: scroll !important;
   }
+  .parallax-banner::before {
+    background:
+      radial-gradient(
+        ellipse 70% 90% at 15% 100%,
+        rgba(121, 185, 60, 0.14) 0%,
+        rgba(121, 185, 60, 0) 68%
+      ),
+      linear-gradient(
+        105deg,
+        rgba(6, 22, 46, 0.93) 0%,
+        rgba(10, 32, 62, 0.82) 60%,
+        rgba(12, 43, 75, 0.52) 100%
+      );
+  }
 }
 
 @media (max-width: 767.98px) {
   .parallax-banner {
-    padding: 56px 12px;
+    min-height: 205px;
+    padding: 46px 0 50px;
+    background-position: 78% center;
+  }
+  .parallax-banner::before {
+    background: linear-gradient(
+      115deg,
+      rgba(6, 22, 46, 0.94) 0%,
+      rgba(10, 32, 62, 0.88) 65%,
+      rgba(8, 28, 56, 0.78) 100%
+    );
+  }
+  .page-banner-content {
+    text-align: left;
+  }
+  .page-banner-title {
+    margin: 0.75rem 0 0.6rem;
+    font-size: clamp(1.75rem, 7vw, 2.25rem);
+  }
+  .page-banner-rule {
+    width: 46px;
+    height: 3.5px;
+    margin-bottom: 0.7rem;
+  }
+  .page-banner-subtitle {
+    font-size: 0.9rem;
+    line-height: 1.55;
   }
   .parallax-banner__glass {
-    padding: 24px 22px 28px;
-    margin: 0 auto;
-    text-align: center;
+    padding: 0 !important;
+    margin: 0;
+    text-align: left;
   }
   .parallax-banner__glass .divider {
-    width: 120px;
-    height: 6px;
-    margin: 12px auto 0;
+    width: 46px;
+    height: 3.5px;
+    margin: 0;
   }
 }
 
